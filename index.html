@@ -106,6 +106,7 @@
   .nav-cta:hover{transform:translateY(-1px);box-shadow:0 8px 24px var(--green-glow);}
   .burger{display:none;background:none;border:none;cursor:pointer;padding:6px;}
   .burger span{display:block;width:22px;height:2px;background:var(--text);margin:5px 0;transition:.3s;}
+  .mobile-menu{display:none;}
 
   /* ---------- hero ---------- */
   .hero{padding-top:170px;padding-bottom:40px;}
@@ -252,6 +253,13 @@
   @media (max-width:640px){
     .nav-links{display:none;}
     .burger{display:block;}
+    .mobile-menu{flex-direction:column;padding:0 28px 20px;border-top:1px solid var(--line);background:rgba(10,10,11,.92);}
+    .mobile-menu a{font-family:var(--font-mono);font-size:.88rem;color:var(--muted);padding:15px 0;border-bottom:1px solid var(--line);}
+    .mobile-menu a.nav-cta{color:#04150a;background:var(--green);text-align:center;border-radius:12px;margin-top:16px;border-bottom:none;padding:13px;}
+    nav.open .mobile-menu{display:flex;}
+    nav.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+    nav.open .burger span:nth-child(2){opacity:0;}
+    nav.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
     .skills-grid{grid-template-columns:1fr;}
     .hero{padding-top:140px;}
     .contact h2{font-size:clamp(2rem,11vw,3rem);}
@@ -282,6 +290,12 @@
       <a class="nav-cta" href="#contact">let's talk</a>
     </div>
     <button class="burger" aria-label="menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mobile-menu">
+    <a href="#about">about</a>
+    <a href="#skills">skills</a>
+    <a href="#projects">projects</a>
+    <a class="nav-cta" href="#contact">let's talk</a>
   </div>
 </nav>
 
@@ -509,6 +523,14 @@
       el.addEventListener('mouseenter', () => ring.classList.add('is-hover'));
       el.addEventListener('mouseleave', () => ring.classList.remove('is-hover'));
     });
+  }
+
+  // mobile menu
+  const burger = document.querySelector('.burger');
+  const nav = document.querySelector('nav');
+  if (burger && nav) {
+    burger.addEventListener('click', () => nav.classList.toggle('open'));
+    nav.querySelectorAll('.mobile-menu a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
   }
 
   // reveal on scroll
