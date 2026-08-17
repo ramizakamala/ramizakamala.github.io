@@ -44,10 +44,11 @@
 
   /* ---------- background mesh (what the glass refracts) ---------- */
   .bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;}
-  .blob{position:absolute;border-radius:50%;filter:blur(90px);mix-blend-mode:screen;}
-  .blob-1{width:540px;height:540px;background:radial-gradient(circle,#0f4d33,transparent 62%);top:-130px;left:-90px;animation:drift1 20s ease-in-out infinite;}
-  .blob-2{width:480px;height:480px;background:radial-gradient(circle,#0b4a52,transparent 62%);top:18%;right:-130px;animation:drift2 24s ease-in-out infinite;}
-  .blob-3{width:620px;height:620px;background:radial-gradient(circle,#0e5a2e,transparent 62%);bottom:-180px;left:28%;animation:drift3 28s ease-in-out infinite;}
+  .blob{position:absolute;border-radius:50%;filter:blur(70px);mix-blend-mode:screen;}
+  .blob-1{width:560px;height:560px;background:radial-gradient(circle,#1c9a54,transparent 62%);top:-130px;left:-90px;animation:drift1 20s ease-in-out infinite;}
+  .blob-2{width:500px;height:500px;background:radial-gradient(circle,#0e8494,transparent 62%);top:18%;right:-130px;animation:drift2 24s ease-in-out infinite;}
+  .blob-3{width:640px;height:640px;background:radial-gradient(circle,#27b35c,transparent 62%);bottom:-180px;left:28%;animation:drift3 28s ease-in-out infinite;}
+  .blob-4{width:380px;height:380px;background:radial-gradient(circle,#5eead4,transparent 62%);top:38%;left:-110px;animation:drift2 26s ease-in-out infinite reverse;}
   @keyframes drift1{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(70px,50px) scale(1.12);}}
   @keyframes drift2{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(-60px,70px) scale(1.08);}}
   @keyframes drift3{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(50px,-60px) scale(1.14);}}
@@ -84,15 +85,15 @@
   /* ---------- glass recipe ---------- */
   .glass{
     background:
-      radial-gradient(140% 70% at 16% -4%, rgba(255,255,255,.15), transparent 55%),
-      linear-gradient(155deg, rgba(255,255,255,.09), rgba(255,255,255,.03) 42%, rgba(255,255,255,.055));
-    -webkit-backdrop-filter:blur(22px) saturate(165%);
-    backdrop-filter:blur(22px) saturate(165%);
-    border:1px solid rgba(255,255,255,.13);
+      radial-gradient(140% 70% at 16% -4%, rgba(255,255,255,.22), transparent 55%),
+      linear-gradient(155deg, rgba(255,255,255,.05), rgba(255,255,255,.01) 45%, rgba(255,255,255,.03));
+    -webkit-backdrop-filter:blur(30px) saturate(190%);
+    backdrop-filter:blur(30px) saturate(190%);
+    border:1px solid rgba(255,255,255,.17);
     box-shadow:
-      0 24px 50px -24px rgba(0,0,0,.6),
-      inset 0 1px 0 rgba(255,255,255,.16),
-      inset 0 -1px 0 rgba(255,255,255,.04);
+      0 26px 60px -28px rgba(0,0,0,.5),
+      inset 0 1px 0 rgba(255,255,255,.28),
+      inset 0 -1px 0 rgba(255,255,255,.06);
   }
 
   /* ---------- layout ---------- */
@@ -113,7 +114,7 @@
     position:fixed;top:0;left:0;right:0;z-index:900;
     -webkit-backdrop-filter:blur(20px) saturate(165%);
     backdrop-filter:blur(20px) saturate(165%);
-    background:rgba(9,12,11,.45);
+    background:rgba(9,12,11,.26);
     border-bottom:1px solid var(--line);
   }
   .nav-inner{max-width:var(--maxw);margin:0 auto;padding:0 28px;height:68px;display:flex;align-items:center;justify-content:space-between;}
@@ -318,6 +319,7 @@
   <div class="blob blob-1"></div>
   <div class="blob blob-2"></div>
   <div class="blob blob-3"></div>
+  <div class="blob blob-4"></div>
 </div>
 
 <div class="grain" aria-hidden="true"></div>
