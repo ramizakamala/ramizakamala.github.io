@@ -107,6 +107,7 @@
   .burger{display:none;background:none;border:none;cursor:pointer;padding:6px;}
   .burger span{display:block;width:22px;height:2px;background:var(--text);margin:5px 0;transition:.3s;}
   .mobile-menu{display:none;}
+  .menu-toggle{position:absolute;opacity:0;width:0;height:0;pointer-events:none;}
 
   /* ---------- hero ---------- */
   .hero{padding-top:170px;padding-bottom:40px;}
@@ -256,10 +257,10 @@
     .mobile-menu{flex-direction:column;padding:0 28px 20px;border-top:1px solid var(--line);background:rgba(10,10,11,.92);}
     .mobile-menu a{font-family:var(--font-mono);font-size:.88rem;color:var(--muted);padding:15px 0;border-bottom:1px solid var(--line);}
     .mobile-menu a.nav-cta{color:#04150a;background:var(--green);text-align:center;border-radius:12px;margin-top:16px;border-bottom:none;padding:13px;}
-    nav.open .mobile-menu{display:flex;}
-    nav.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg);}
-    nav.open .burger span:nth-child(2){opacity:0;}
-    nav.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+    .menu-toggle:checked ~ .mobile-menu{display:flex;}
+    .menu-toggle:checked ~ .nav-inner .burger span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+    .menu-toggle:checked ~ .nav-inner .burger span:nth-child(2){opacity:0;}
+    .menu-toggle:checked ~ .nav-inner .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
     .skills-grid{grid-template-columns:1fr;}
     .hero{padding-top:140px;}
     .contact h2{font-size:clamp(2rem,11vw,3rem);}
@@ -281,6 +282,7 @@
 <div class="cursor-ring" aria-hidden="true"></div>
 
 <nav>
+  <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-hidden="true">
   <div class="nav-inner">
     <a class="logo" href="#top">ramiza<span class="dot">.</span></a>
     <div class="nav-links">
@@ -289,7 +291,7 @@
       <a href="#projects">projects</a>
       <a class="nav-cta" href="#contact">let's talk</a>
     </div>
-    <button class="burger" aria-label="menu"><span></span><span></span><span></span></button>
+    <label for="menu-toggle" class="burger" aria-label="menu" tabindex="0"><span></span><span></span><span></span></label>
   </div>
   <div class="mobile-menu">
     <a href="#about">about</a>
@@ -525,12 +527,10 @@
     });
   }
 
-  // mobile menu
-  const burger = document.querySelector('.burger');
-  const nav = document.querySelector('nav');
-  if (burger && nav) {
-    burger.addEventListener('click', () => nav.classList.toggle('open'));
-    nav.querySelectorAll('.mobile-menu a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+  // mobile menu: CSS-only toggle (checkbox). close on link tap = progressive enhancement.
+  const menuToggle = document.getElementById('menu-toggle');
+  if (menuToggle) {
+    document.querySelectorAll('.mobile-menu a').forEach(a => a.addEventListener('click', () => { menuToggle.checked = false; }));
   }
 
   // reveal on scroll
