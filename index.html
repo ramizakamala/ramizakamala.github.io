@@ -10,88 +10,52 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#f7f6f1;
-    --paper:#ffffff;
-    --ink:#1a1c20;
-    --muted:#5c626c;
-    --faint:#8b909a;
-    --line:#e7e5dd;
-    --line-strong:#d5d2c8;
-    --accent:#0f766e;
-    --accent-deep:#0a5750;
-    --accent-soft:#e7f1ef;
-    --radius:12px;
-    --radius-sm:8px;
-    --maxw:1120px;
-    --font-head:'Space Grotesk',sans-serif;
-    --font-body:'Inter',sans-serif;
-    --font-mono:'JetBrains Mono',monospace;
+    --bg:#f7f6f1; --paper:#ffffff; --ink:#1a1c20; --muted:#5c626c; --faint:#8b909a;
+    --line:#e7e5dd; --line-strong:#d5d2c8;
+    --accent:#0f766e; --accent-deep:#0a5750; --accent-soft:#e7f1ef;
+    --radius:12px; --radius-sm:8px; --maxw:1120px;
+    --font-head:'Space Grotesk',sans-serif; --font-body:'Inter',sans-serif; --font-mono:'JetBrains Mono',monospace;
   }
   *{margin:0;padding:0;box-sizing:border-box;}
   html{scroll-behavior:smooth;}
-  body{
-    background:var(--bg);
-    color:var(--ink);
-    font-family:var(--font-body);
-    font-size:16px;
-    line-height:1.65;
-    -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
-  }
+  body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
   ::selection{background:var(--accent);color:#fff;}
   a{color:inherit;text-decoration:none;}
   img{max-width:100%;display:block;}
   .wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px;}
-  section{padding:88px 0;position:relative;}
+  section{padding:92px 0;position:relative;}
   section[id],header[id]{scroll-margin-top:104px;}
-  .mono{
-    font-family:var(--font-mono);
-    font-size:.72rem;
-    letter-spacing:.14em;
-    text-transform:uppercase;
-    color:var(--accent);
-    font-weight:500;
-  }
-  .section-head{margin-bottom:44px;}
-  .section-title{
-    font-family:var(--font-head);
-    font-weight:700;
-    font-size:clamp(1.9rem,4vw,2.8rem);
-    letter-spacing:-.02em;
-    line-height:1.05;
-    margin-top:10px;
-  }
+  .mono{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:500;}
+  .sec-idx{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;}
+  .sec-idx .mono{color:var(--muted);}
+  .sec-idx .snum{font-family:var(--font-mono);font-size:.68rem;color:var(--faint);letter-spacing:.1em;}
+  .section-title{font-family:var(--font-head);font-weight:700;font-size:clamp(1.9rem,4vw,2.8rem);letter-spacing:-.02em;line-height:1.05;margin-top:10px;}
   .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease;}
   .reveal.in{opacity:1;transform:none;}
+  .delay-1{transition-delay:.08s;}.delay-2{transition-delay:.16s;}.delay-3{transition-delay:.24s;}
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto;}
     .reveal{opacity:1;transform:none;transition:none;}
     *{transition-delay:0s!important;}
   }
 
-  /* ---------- top chrome: code-bar + nav ---------- */
+  /* ---------- intro loader ---------- */
+  #loader{display:none;}
+  .js #loader{display:flex;position:fixed;inset:0;z-index:9999;background:var(--bg);
+    flex-direction:column;align-items:center;justify-content:center;gap:10px;
+    transition:opacity .55s ease,visibility .55s;}
+  #loader.done{opacity:0;visibility:hidden;pointer-events:none;}
+  #loader .ld-label{font-family:var(--font-mono);font-size:.64rem;letter-spacing:.34em;text-transform:uppercase;color:var(--faint);}
+  #loader .ld-num{font-family:var(--font-head);font-weight:700;font-size:clamp(3rem,9vw,6rem);line-height:1;letter-spacing:-.03em;}
+  #loader .ld-num i{font-style:normal;color:var(--accent);}
+
+  /* ---------- top chrome ---------- */
   .chrome{position:fixed;top:0;left:0;right:0;z-index:900;transition:transform .38s ease;}
   .chrome.hide{transform:translateY(-100%);}
-  .topbar{
-    background:var(--ink);color:rgba(255,255,255,.72);
-    font-family:var(--font-mono);font-size:.62rem;
-    letter-spacing:.22em;text-transform:uppercase;
-    height:26px;display:flex;align-items:center;justify-content:space-between;
-    padding:0 32px;
-  }
-  .topbar .slash{color:#5eead4;}
-  .topbar .year{color:#5eead4;}
-  nav{
-    position:relative;
-    background:rgba(247,246,241,.86);
-    -webkit-backdrop-filter:blur(14px);
-    backdrop-filter:blur(14px);
-    border-bottom:1px solid var(--line);
-  }
-  .nav-inner{
-    max-width:var(--maxw);margin:0 auto;padding:0 32px;
-    height:62px;display:flex;align-items:center;justify-content:space-between;
-  }
+  .topbar{background:var(--ink);color:rgba(255,255,255,.72);font-family:var(--font-mono);font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;height:26px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;}
+  .topbar .slash,.topbar .year{color:#5eead4;}
+  nav{position:relative;background:rgba(247,246,241,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);}
+  .nav-inner{max-width:var(--maxw);margin:0 auto;padding:0 32px;height:62px;display:flex;align-items:center;justify-content:space-between;}
   .logo{font-family:var(--font-mono);font-weight:700;font-size:1.02rem;letter-spacing:-.02em;}
   .logo .dot{color:var(--accent);}
   .nav-links{display:flex;gap:28px;align-items:center;}
@@ -99,256 +63,151 @@
   .nav-links a:hover{color:var(--ink);}
   .nav-links a.active{color:var(--accent);}
   .mobile-menu a.active{color:var(--accent);}
-  .nav-links .cta{
-    color:var(--accent);font-weight:500;
-    border:1px solid var(--line-strong);
-    padding:7px 15px;border-radius:var(--radius-sm);
-    transition:border-color .18s,background .18s,color .18s;
-  }
+  .nav-links .cta{color:var(--accent);font-weight:500;border:1px solid var(--line-strong);padding:7px 15px;border-radius:var(--radius-sm);transition:border-color .18s,background .18s,color .18s;}
   .nav-links .cta:hover{color:#fff;background:var(--accent);border-color:var(--accent);}
   .burger{display:none;background:none;border:none;cursor:pointer;padding:8px;flex-direction:column;gap:5px;}
   .burger span{display:block;width:22px;height:2px;background:var(--ink);}
   .menu-toggle{position:absolute;opacity:0;width:0;height:0;pointer-events:none;}
-  .mobile-menu{
-    display:none;flex-direction:column;
-    border-top:1px solid var(--line);background:var(--bg);
-    padding:10px 32px 18px;
-  }
+  .mobile-menu{display:none;flex-direction:column;border-top:1px solid var(--line);background:var(--bg);padding:10px 32px 18px;}
   .mobile-menu a{padding:11px 0;font-size:1rem;border-bottom:1px solid var(--line);}
   .mobile-menu a:last-child{border-bottom:none;}
   #menu-toggle:checked ~ .mobile-menu{display:flex;}
 
   /* ---------- hero ---------- */
-  .hero{padding-top:182px;padding-bottom:30px;}
+  .hero{padding-top:186px;padding-bottom:40px;}
   .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
-  .hero-eyebrow{display:flex;align-items:center;gap:10px;}
-  .hero-eyebrow::before{content:"";width:26px;height:1px;background:var(--accent);}
-  h1.name{
-    font-family:var(--font-head);font-weight:700;
-    font-size:clamp(2.7rem,6.4vw,4.6rem);
-    line-height:1.0;letter-spacing:-.03em;
-    margin:22px 0 20px;
-  }
-  .hero-role{
-    font-family:var(--font-head);font-weight:500;
-    font-size:clamp(1.15rem,2vw,1.5rem);color:var(--muted);
-    margin-bottom:22px;letter-spacing:-.01em;
-  }
+  h1.name{font-family:var(--font-head);font-weight:700;font-size:clamp(2.7rem,6.4vw,4.6rem);line-height:1.0;letter-spacing:-.03em;margin-bottom:20px;}
+  .name.reveal{opacity:1;transform:none;transition:none;}
+  .name .line{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em;}
+  .name .ch{display:inline-block;transform:translateY(118%);}
+  .name.in .ch{transform:none;transition:transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i)*26ms);}
+  .name.in .line:nth-child(2) .ch{transition-delay:calc(var(--i)*26ms + 340ms);}
+  .hero-role{font-family:var(--font-head);font-weight:500;font-size:clamp(1.15rem,2vw,1.5rem);color:var(--muted);margin-bottom:22px;letter-spacing:-.01em;}
   .hero-role b{color:var(--accent);font-weight:600;}
   .hero-lead{color:var(--muted);max-width:46ch;font-size:1.02rem;}
   .hero-lead b{color:var(--ink);font-weight:600;}
   .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px;}
-  .btn{
-    font-size:.95rem;font-weight:500;padding:11px 20px;
-    border-radius:var(--radius-sm);
-    border:1px solid transparent;
-    transition:background .18s,color .18s,border-color .18s,transform .18s;
-    display:inline-flex;align-items:center;gap:8px;
-  }
+  .btn{font-size:.95rem;font-weight:500;padding:11px 20px;border-radius:var(--radius-sm);border:1px solid transparent;transition:background .18s,color .18s,border-color .18s,transform .18s;display:inline-flex;align-items:center;gap:8px;}
   .btn:hover{transform:translateY(-1px);}
   .btn-solid{background:var(--accent);color:#fff;}
   .btn-solid:hover{background:var(--accent-deep);}
   .btn-ghost{background:var(--paper);border-color:var(--line-strong);color:var(--ink);}
   .btn-ghost:hover{border-color:var(--ink);}
-  .hero-facts{
-    display:flex;gap:0;margin-top:38px;
-    border-top:1px solid var(--line);
-    border-bottom:1px solid var(--line);
-  }
-  .hero-facts div{
-    flex:1;padding:12px 18px 12px 0;
-    font-family:var(--font-mono);font-size:.68rem;
-    letter-spacing:.08em;text-transform:uppercase;color:var(--faint);
-  }
+  .hero-facts{display:flex;margin-top:38px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .hero-facts div{flex:1;padding:12px 18px 12px 0;font-family:var(--font-mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);}
   .hero-facts div+div{padding-left:18px;border-left:1px solid var(--line);}
-  .hero-facts b{display:block;color:var(--ink);font-family:var(--font-body);font-weight:600;
-    font-size:.88rem;letter-spacing:0;text-transform:none;margin-top:3px;}
-
-  /* browser mockup */
-  .browser{
-    background:var(--paper);
-    border:1px solid var(--line-strong);
-    border-radius:var(--radius);
-    overflow:hidden;
-    box-shadow:0 1px 2px rgba(26,28,32,.05),0 30px 60px -35px rgba(26,28,32,.35);
-  }
-  .browser-bar{
-    display:flex;align-items:center;gap:14px;
-    padding:10px 16px;border-bottom:1px solid var(--line);
-    background:#fbfaf7;
-  }
+  .hero-facts b{display:block;color:var(--ink);font-family:var(--font-body);font-weight:600;font-size:.88rem;letter-spacing:0;text-transform:none;margin-top:3px;}
+  .browser{background:var(--paper);border:1px solid var(--line-strong);border-radius:var(--radius);overflow:hidden;box-shadow:0 1px 2px rgba(26,28,32,.05),0 30px 60px -35px rgba(26,28,32,.35);}
+  .browser-bar{display:flex;align-items:center;gap:14px;padding:10px 16px;border-bottom:1px solid var(--line);background:#fbfaf7;}
   .dots{display:flex;gap:5px;}
   .dots i{width:9px;height:9px;border-radius:50%;background:#e0ddd3;display:block;}
   .dots i:first-child{background:#e8b4a8;}
   .dots i:nth-child(2){background:#e6d9a8;}
   .dots i:last-child{background:#b7d9b7;}
-  .browser-url{
-    flex:1;background:#f1efe9;border:1px solid var(--line);
-    border-radius:6px;padding:3px 12px;
-    font-family:var(--font-mono);font-size:.68rem;color:var(--faint);
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-    text-align:center;
-  }
+  .browser-url{flex:1;background:#f1efe9;border:1px solid var(--line);border-radius:6px;padding:3px 12px;font-family:var(--font-mono);font-size:.68rem;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;}
   .browser img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top center;}
 
-  /* line-mask reveal for big display text */
-  .name .line,.statement .line{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em;}
-  .name .line-in,.statement .line-in{
-    display:block;transform:translateY(108%);
-    transition:transform .9s cubic-bezier(.19,1,.22,1);
-  }
-  .name.reveal,.statement .reveal{opacity:1;transform:none;transition:none;}
-  .name.in .line:nth-child(1) .line-in{transition-delay:.05s;transform:none;}
-  .name.in .line:nth-child(2) .line-in{transition-delay:.16s;transform:none;}
+  /* ---------- statement (line-mask) ---------- */
+  .statement{padding:20px 0 100px;}
+  .statement .line{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em;}
+  .statement .line-in{display:block;transform:translateY(108%);transition:transform .9s cubic-bezier(.19,1,.22,1);}
+  .statement .reveal{opacity:1;transform:none;transition:none;}
+  .statement h2{font-family:var(--font-head);font-weight:700;font-size:clamp(2.3rem,7.6vw,6rem);line-height:.99;letter-spacing:-.035em;}
   .statement h2.in .line:nth-child(1) .line-in{transform:none;}
   .statement h2.in .line:nth-child(2) .line-in{transition-delay:.12s;transform:none;}
-
-  /* ---------- statement ---------- */
-  .statement{padding:30px 0 96px;}
-  .statement h2{
-    font-family:var(--font-head);font-weight:700;
-    font-size:clamp(2.3rem,7.6vw,6rem);
-    line-height:.99;letter-spacing:-.035em;
-  }
   .statement h2 .dim{color:var(--muted);font-weight:600;}
   .statement h2 .p-dot{color:var(--accent);}
 
   /* ---------- about ---------- */
   .about-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:64px;align-items:start;}
-  .about-lead{
-    font-family:var(--font-head);font-weight:600;
-    font-size:clamp(1.35rem,2.6vw,1.9rem);
-    line-height:1.35;letter-spacing:-.015em;
-  }
+  .about-lead{font-family:var(--font-head);font-weight:600;font-size:clamp(1.35rem,2.6vw,1.9rem);line-height:1.35;letter-spacing:-.015em;margin-top:20px;}
   .about-lead em{font-style:normal;color:var(--accent);}
   .about-body p{color:var(--muted);margin-top:20px;max-width:58ch;}
   .about-body b{color:var(--ink);font-weight:600;}
   .about-photo{border:1px solid var(--line-strong);border-radius:var(--radius);overflow:hidden;}
   .about-photo img{width:100%;aspect-ratio:9/12;object-fit:cover;object-position:top;}
-  .about-photo figcaption{
-    font-family:var(--font-mono);font-size:.66rem;color:var(--faint);
-    padding:9px 14px;border-top:1px solid var(--line);letter-spacing:.05em;
-  }
+  .about-photo figcaption{font-family:var(--font-mono);font-size:.66rem;color:var(--faint);padding:9px 14px;border-top:1px solid var(--line);letter-spacing:.05em;}
 
-  /* ---------- skills (editorial rows) ---------- */
-  .skill-rows{border-top:1px solid var(--line);}
-  .skill-row{
-    display:grid;grid-template-columns:190px 1fr;gap:32px;
-    padding:20px 0;border-bottom:1px solid var(--line);
-    align-items:baseline;
-  }
+  /* ---------- stats counter ---------- */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:56px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .stat{padding:26px 28px 26px 0;}
+  .stat+.stat{padding-left:28px;border-left:1px solid var(--line);}
+  .stat .num{font-family:var(--font-head);font-weight:700;font-size:clamp(2rem,4vw,3rem);line-height:1;letter-spacing:-.03em;}
+  .stat .num em{font-style:normal;color:var(--accent);}
+  .stat .lbl{display:block;margin-top:8px;font-family:var(--font-mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);}
+
+  /* ---------- skills ---------- */
+  .skill-rows{border-top:1px solid var(--line);margin-top:36px;}
+  .skill-row{display:grid;grid-template-columns:190px 1fr;gap:32px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline;}
   .skill-row h3{font-family:var(--font-mono);font-size:.72rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);}
   .skill-row p{font-size:1.04rem;color:var(--ink);}
   .skill-row p span{color:var(--faint);}
 
   /* ---------- projects ---------- */
-  .proj-head{
-    display:flex;justify-content:space-between;align-items:flex-end;gap:24px;
-    margin-bottom:14px;flex-wrap:wrap;
-  }
-  .proj-head a{
-    font-family:var(--font-mono);font-size:.74rem;color:var(--muted);
-    border-bottom:1px solid var(--line-strong);padding-bottom:2px;
-    transition:color .18s,border-color .18s;
-    white-space:nowrap;
-  }
-  .proj-head a:hover{color:var(--accent);border-color:var(--accent);}
-  .project{
-    border-top:1px solid var(--line-strong);
-    padding:56px 0 0;margin-top:56px;
-  }
+  .project{border-top:1px solid var(--line-strong);padding:60px 0 0;margin-top:60px;}
   .project:first-of-type{margin-top:0;padding-top:0;border-top:none;}
   .p-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;}
-  .p-meta{
-    font-family:var(--font-mono);font-size:.7rem;color:var(--faint);
-    letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px;
-  }
+  .p-meta{font-family:var(--font-mono);font-size:.7rem;color:var(--faint);letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px;}
   .p-meta b{color:var(--accent);font-weight:500;}
   .p-title{font-family:var(--font-head);font-weight:700;font-size:clamp(1.5rem,3vw,2.1rem);letter-spacing:-.02em;line-height:1.1;}
   .p-desc{color:var(--muted);margin-top:14px;max-width:52ch;}
   .p-desc b{color:var(--ink);font-weight:600;}
   .p-tags{margin-top:16px;font-size:.9rem;color:var(--faint);}
-  .p-link{
-    display:inline-flex;align-items:center;gap:8px;
-    margin-top:20px;color:var(--accent);font-weight:500;font-size:.98rem;
-    border-bottom:1px solid var(--accent-soft);
-    transition:border-color .18s;
-  }
+  .p-link{display:inline-flex;align-items:center;gap:8px;margin-top:20px;color:var(--accent);font-weight:500;font-size:.98rem;border-bottom:1px solid var(--accent-soft);transition:border-color .18s;}
   .p-link:hover{border-color:var(--accent);}
   .p-link .arr{transition:transform .18s;}
   .p-link:hover .arr{transform:translate(3px,-3px);}
-  .p-shot{
-    border:1px solid var(--line-strong);border-radius:var(--radius);
-    overflow:hidden;background:var(--paper);
-    box-shadow:0 1px 2px rgba(26,28,32,.04),0 24px 48px -32px rgba(26,28,32,.25);
-  }
+  .p-shot{border:1px solid var(--line-strong);border-radius:var(--radius);overflow:hidden;background:var(--paper);box-shadow:0 1px 2px rgba(26,28,32,.04),0 24px 48px -32px rgba(26,28,32,.25);}
   .p-shot img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top center;}
-  .p-shot.tall img{aspect-ratio:9/14;object-position:top center;max-height:520px;}
-  .p-shots{display:grid;grid-template-columns:1.25fr .75fr;gap:16px;}
-  /* compact list rows (project without screenshot) */
-  .p-row{
-    display:grid;grid-template-columns:44px 1fr auto;gap:24px;
-    align-items:baseline;padding:26px 0;border-bottom:1px solid var(--line);
-    transition:background .18s;
-  }
-  .p-row:hover h3{color:var(--accent);}
-  .p-row:first-of-type{border-top:1px solid var(--line-strong);margin-top:8px;}
+  .p-row{display:grid;grid-template-columns:64px 1fr auto;gap:24px;align-items:baseline;padding:28px 0;border-bottom:1px solid var(--line);}
+  .p-row:first-of-type{border-top:1px solid var(--line-strong);margin-top:10px;}
   .p-row .idx{font-family:var(--font-mono);font-size:.72rem;color:var(--faint);}
+  .p-row:hover h3{color:var(--accent);}
   .p-row h3{font-family:var(--font-head);font-size:1.18rem;font-weight:600;letter-spacing:-.01em;transition:color .18s;}
   .p-row .sub{color:var(--muted);font-size:.9rem;margin-top:2px;max-width:60ch;}
   .p-row .go{color:var(--accent);font-size:.9rem;font-weight:500;display:inline-flex;align-items:center;gap:6px;}
   .p-row .go .arr{transition:transform .18s;}
   .p-row:hover .go .arr{transform:translate(3px,0);}
-  /* coursework grid */
-  .course{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);
-    border:1px solid var(--line);border-radius:var(--radius-sm);overflow:hidden;margin-top:48px;}
+  .course{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius-sm);overflow:hidden;margin-top:48px;}
   .course a{background:var(--bg);padding:18px 20px;display:flex;justify-content:space-between;gap:12px;align-items:baseline;transition:background .18s;}
   .course a:hover{background:var(--paper);}
   .course .t{font-weight:500;font-size:.93rem;}
   .course .y{font-family:var(--font-mono);font-size:.66rem;color:var(--faint);white-space:nowrap;}
-  .course-label{font-family:var(--font-mono);font-size:.7rem;color:var(--faint);letter-spacing:.1em;text-transform:uppercase;margin:44px 0 -30px;}
+  .course-label{font-family:var(--font-mono);font-size:.7rem;color:var(--faint);letter-spacing:.1em;text-transform:uppercase;margin:48px 0 -30px;}
 
-  /* ---------- education / status ---------- */
+  /* ---------- education ---------- */
   .edu-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:64px;align-items:start;}
   .edu-item{border-top:1px solid var(--line);padding-top:20px;}
   .edu-item .when{font-family:var(--font-mono);font-size:.7rem;color:var(--faint);letter-spacing:.08em;}
   .edu-item h3{font-family:var(--font-head);font-size:1.25rem;font-weight:600;margin:6px 0 8px;}
   .edu-item p{color:var(--muted);font-size:.95rem;max-width:56ch;}
   .now-list{list-style:none;}
-  .now-list li{
-    display:flex;gap:14px;align-items:baseline;
-    padding:13px 0;border-bottom:1px solid var(--line);font-size:.98rem;
-  }
+  .now-list li{display:flex;gap:14px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line);font-size:.98rem;}
   .now-list li::before{content:"·";color:var(--accent);font-weight:700;}
 
   /* ---------- contact ---------- */
-  .contact h2{
-    font-family:var(--font-head);font-weight:700;
-    font-size:clamp(2rem,5vw,3.4rem);letter-spacing:-.03em;line-height:1.03;
-    max-width:18ch;margin:10px 0 14px;
-  }
+  .contact h2{font-family:var(--font-head);font-weight:700;font-size:clamp(2rem,5vw,3.4rem);letter-spacing:-.03em;line-height:1.03;max-width:20ch;margin:16px 0 10px;}
   .contact .sub{color:var(--muted);max-width:52ch;}
-  .contact-list{margin-top:40px;border-top:1px solid var(--line-strong);}
-  .contact-list a{
-    display:flex;justify-content:space-between;align-items:center;gap:24px;
-    padding:22px 6px;border-bottom:1px solid var(--line);
-    font-size:clamp(1.1rem,2.4vw,1.5rem);font-weight:500;
-    transition:padding .2s,color .18s;
-  }
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:44px;align-items:start;}
+  .contact-list{border-top:1px solid var(--line-strong);}
+  .contact-list a{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:22px 6px;border-bottom:1px solid var(--line);font-size:clamp(1rem,2vw,1.3rem);font-weight:500;transition:padding .2s,color .18s;}
   .contact-list a:hover{padding-left:14px;color:var(--accent);}
   .contact-list .lbl{font-family:var(--font-mono);font-size:.66rem;color:var(--faint);letter-spacing:.12em;text-transform:uppercase;}
   .contact-list a:hover .lbl{color:var(--accent);}
-  .cl{display:inline-flex;align-items:center;gap:16px;min-width:0;}
-  .cl svg{width:19px;height:19px;flex:none;opacity:.55;transition:opacity .18s;}
+  .cl{display:inline-flex;align-items:center;gap:14px;min-width:0;}
+  .cl svg{width:18px;height:18px;flex:none;opacity:.55;transition:opacity .18s;}
   .contact-list a:hover .cl svg{opacity:1;}
+  .cform{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:26px;border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--paper);}
+  .cform .full{grid-column:1/-1;}
+  .cform label{display:block;font-family:var(--font-mono);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:7px;}
+  .cform input,.cform textarea{width:100%;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--bg);padding:12px 14px;font:inherit;font-size:.95rem;color:var(--ink);transition:border-color .18s;}
+  .cform input:focus,.cform textarea:focus{outline:none;border-color:var(--accent);}
+  .cform textarea{resize:vertical;min-height:110px;}
+  .cform button{justify-self:start;border:none;cursor:pointer;font-size:.95rem;font-weight:500;padding:12px 22px;border-radius:var(--radius-sm);background:var(--accent);color:#fff;transition:background .18s,transform .18s;display:inline-flex;gap:8px;align-items:center;}
+  .cform button:hover{background:var(--accent-deep);transform:translateY(-1px);}
 
-  footer{border-top:1px solid var(--line);padding:34px 0;margin-top:30px;}
-  .foot-inner{
-    max-width:var(--maxw);margin:0 auto;padding:0 32px;
-    display:flex;justify-content:space-between;align-items:center;
-    gap:12px;flex-wrap:wrap;
-    font-size:.86rem;color:var(--faint);
-  }
+  footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px;}
+  .foot-inner{max-width:var(--maxw);margin:0 auto;padding:0 32px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:.86rem;color:var(--faint);}
   .foot-inner .top{font-family:var(--font-mono);font-size:.72rem;}
   .foot-inner .top a{color:var(--accent);border-bottom:1px solid transparent;}
   .foot-inner .top a:hover{border-color:var(--accent);}
@@ -359,16 +218,13 @@
     .burger{display:flex;}
     .topbar{padding:0 22px;font-size:.56rem;letter-spacing:.16em;}
     section{padding:64px 0;}
-    .hero{padding-top:156px;}
+    .hero{padding-top:158px;}
     .statement{padding:10px 0 64px;}
-    .hero-grid{grid-template-columns:1fr;gap:48px;}
-    .p-grid{grid-template-columns:1fr;gap:28px;}
-    .p-shot.tall img{aspect-ratio:16/10;max-height:none;}
-    .p-shots{grid-template-columns:1fr;}
-    .p-shots .p-shot:nth-child(2){display:none;}
-    .about-grid,.edu-grid{grid-template-columns:1fr;gap:36px;}
+    .hero-grid,.p-grid,.about-grid,.edu-grid{grid-template-columns:1fr;gap:36px;}
+    .contact-grid{grid-template-columns:1fr;gap:36px;}
     .skill-row{grid-template-columns:1fr;gap:6px;}
-    .course{grid-template-columns:1fr;}
+    .course,.stats,.cform{grid-template-columns:1fr;}
+    .stat+.stat{border-left:none;padding-left:0;border-top:1px solid var(--line);}
     .wrap,.nav-inner,.foot-inner{padding-left:22px;padding-right:22px;}
   }
   @media (max-width:560px){
@@ -376,35 +232,41 @@
     .hero-facts div+div{border-left:none;padding-left:0;border-top:1px solid var(--line);padding-top:10px;margin-top:10px;}
     .p-row{grid-template-columns:1fr;gap:6px;}
     .p-row .go{margin-top:8px;}
+    .cform .full{grid-column:auto;}
   }
 </style>
 </head>
 <body>
+
+<div id="loader" aria-hidden="true">
+  <span class="ld-label">ramiza.dev / portfolio</span>
+  <span class="ld-num"><span id="ldCount">00</span><i>%</i></span>
+</div>
 
 <div class="chrome" id="chrome">
   <div class="topbar" aria-hidden="true">
     <span><span class="slash">/</span>web-developer · yogyakarta, id</span>
     <span class="year">/2026</span>
   </div>
-<nav>
-  <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-hidden="true">
-  <div class="nav-inner">
-    <a class="logo" href="#top">ramiza<span class="dot">.</span></a>
-    <div class="nav-links">
+  <nav>
+    <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-hidden="true">
+    <div class="nav-inner">
+      <a class="logo" href="#top">ramiza<span class="dot">.</span></a>
+      <div class="nav-links">
+        <a href="#about">about</a>
+        <a href="#skills">skills</a>
+        <a href="#projects">projects</a>
+        <a class="cta" href="#contact">contact</a>
+      </div>
+      <label for="menu-toggle" class="burger" aria-label="menu" tabindex="0"><span></span><span></span><span></span></label>
+    </div>
+    <div class="mobile-menu">
       <a href="#about">about</a>
       <a href="#skills">skills</a>
       <a href="#projects">projects</a>
-      <a class="cta" href="#contact">contact</a>
+      <a href="#contact">contact</a>
     </div>
-    <label for="menu-toggle" class="burger" aria-label="menu" tabindex="0"><span></span><span></span><span></span></label>
-  </div>
-  <div class="mobile-menu">
-    <a href="#about">about</a>
-    <a href="#skills">skills</a>
-    <a href="#projects">projects</a>
-    <a href="#contact">contact</a>
-  </div>
-</nav>
+  </nav>
 </div>
 
 <main id="top">
@@ -414,25 +276,23 @@
     <div class="wrap">
       <div class="hero-grid">
         <div>
-          <p class="hero-eyebrow mono reveal">web developer · yogyakarta, id</p>
           <h1 class="name reveal">
-            <span class="line"><span class="line-in">Ramiza Kamala</span></span>
-            <span class="line"><span class="line-in">Tatsuru</span></span>
+            <span class="line">Ramiza Kamala</span>
+            <span class="line">Tatsuru</span>
           </h1>
-          <p class="hero-role reveal">I build <b>clean, functional</b> things for the web.</p>
-          <p class="hero-lead reveal">Final-year IT student at UMY who turns real needs into working sites and apps: a client company profile in <b>React</b>, a village cooperative inventory system in <b>Laravel</b>, and production code from an internship at <b>Kominfo</b>.</p>
-          <div class="cta-row reveal">
+          <p class="hero-role reveal delay-1">I build <b>clean, functional</b> things for the web.</p>
+          <p class="hero-lead reveal delay-2">Final-year IT student at UMY who turns real needs into working sites and apps: a client company profile in <b>React</b>, a village cooperative inventory system in <b>Laravel</b>, and production code from an internship at <b>Kominfo</b>.</p>
+          <div class="cta-row reveal delay-3">
             <a class="btn btn-solid" href="#projects">view projects ↓</a>
             <a class="btn btn-ghost" href="https://github.com/ramizakamala" target="_blank" rel="noopener">github ↗</a>
           </div>
-          <div class="hero-facts reveal">
+          <div class="hero-facts reveal delay-3">
             <div>location<b>Yogyakarta, ID</b></div>
             <div>education<b>TI · UMY, class of '22</b></div>
             <div>status<b>open to freelance</b></div>
           </div>
         </div>
-
-        <div class="reveal">
+        <div class="reveal delay-2">
           <div class="browser" aria-hidden="true">
             <div class="browser-bar">
               <div class="dots"><i></i><i></i><i></i></div>
@@ -460,11 +320,16 @@
     <div class="wrap">
       <div class="about-grid">
         <div>
-          <p class="mono reveal">01 / about</p>
+          <div class="sec-idx reveal"><span class="mono">(about.)</span><span class="snum">[ N.01 ]</span></div>
           <p class="about-lead reveal" style="margin-top:14px;">Writing code that <em>ships</em> matters more to me than code that only looks clever.</p>
           <div class="about-body">
             <p class="reveal">I'm a web developer and Information Technology student at <b>Universitas Muhammadiyah Yogyakarta</b> (class of 2022). I work across the stack: HTML, CSS and JavaScript on the front, PHP and Python behind it, with MySQL and SQLite holding the data.</p>
             <p class="reveal">Lately I've been building with <b>React</b> and <b>Laravel</b> on real projects, from a client's company profile to a cooperative management system. I'm open to internships, freelance work and collaborations.</p>
+          </div>
+          <div class="stats reveal">
+            <div class="stat"><span class="num"><em id="ct0">0</em>+</span><span class="lbl">public repositories on github</span></div>
+            <div class="stat"><span class="num"><em id="ct1">0</em>+</span><span class="lbl">programming languages</span></div>
+            <div class="stat"><span class="num"><em id="ct2">0</em></span><span class="lbl">real-world projects shipped</span></div>
           </div>
         </div>
         <figure class="about-photo reveal">
@@ -478,9 +343,9 @@
   <!-- SKILLS -->
   <section id="skills">
     <div class="wrap">
-      <p class="mono reveal">02 / skills</p>
+      <div class="sec-idx reveal"><span class="mono">(skills.)</span><span class="snum">[ N.02 ]</span></div>
       <h2 class="section-title reveal">What I work with</h2>
-      <div class="skill-rows" style="margin-top:36px;">
+      <div class="skill-rows">
         <div class="skill-row reveal"><h3>frontend</h3><p>HTML · CSS · JavaScript · React</p></div>
         <div class="skill-row reveal"><h3>backend</h3><p>PHP · Laravel · Python · REST API</p></div>
         <div class="skill-row reveal"><h3>database</h3><p>MySQL · SQLite · Firebase · Room</p></div>
@@ -492,23 +357,17 @@
   <!-- PROJECTS -->
   <section id="projects">
     <div class="wrap">
-      <div class="proj-head">
-        <div>
-          <p class="mono reveal">03 / projects</p>
-          <h2 class="section-title reveal">Selected work</h2>
-        </div>
-        <a class="reveal" href="https://github.com/ramizakamala?tab=repositories" target="_blank" rel="noopener">all 40 repositories →</a>
-      </div>
+      <div class="sec-idx reveal"><span class="mono">(projects.)</span><span class="snum">[ N.03 ]</span></div>
+      <h2 class="section-title reveal">Selected work</h2>
 
-      <!-- project 01: featured, image left -->
       <article class="project reveal">
         <div class="p-grid">
           <div class="p-shot">
             <img src="shots/masjid.jpg" alt="Al-Manshur Islamic Center website, home section">
           </div>
           <div>
-            <p class="p-meta"><b>01</b> · client project · 2026</p>
-            <h3 class="p-title">Al-Manshur Islamic Center</h3>
+            <p class="p-meta"><b>[ N.001 ]</b> · client project · 2026</p>
+            <h3 class="p-title scramble" aria-label="Al-Manshur Islamic Center">Al-Manshur Islamic Center</h3>
             <p class="p-desc">Company profile for a mosque, built from the client's PRD as freelance work. A React + Vite multi-page site covering programs, events, articles, gallery, donation and contact.</p>
             <p class="p-tags">react · vite · responsive</p>
             <a class="p-link" href="https://github.com/ramizakamala/company-profile-masjid" target="_blank" rel="noopener">view on github <span class="arr">↗</span></a>
@@ -516,12 +375,11 @@
         </div>
       </article>
 
-      <!-- project 02: image right -->
       <article class="project reveal">
         <div class="p-grid">
           <div>
-            <p class="p-meta"><b>02</b> · real system · 2026</p>
-            <h3 class="p-title">SIMPERDES</h3>
+            <p class="p-meta"><b>[ N.002 ]</b> · real system · 2026</p>
+            <h3 class="p-title scramble" aria-label="SIMPERDES">SIMPERDES</h3>
             <p class="p-desc">Inventory management for a village cooperative in Laravel: products, stock, sales and reports, with role-based dashboards for admin, officers and management.</p>
             <p class="p-tags">laravel · sqlite · role-based</p>
             <a class="p-link" href="https://github.com/ramizakamala/kopdes-inventory" target="_blank" rel="noopener">view on github <span class="arr">↗</span></a>
@@ -532,17 +390,16 @@
         </div>
       </article>
 
-      <!-- project 03: list row -->
       <a class="p-row reveal" href="https://github.com/ramizakamala/kp_kominfo" target="_blank" rel="noopener">
-        <span class="idx">03</span>
+        <span class="idx">[ N.003 ]</span>
         <div>
-          <h3>kp_kominfo</h3>
+          <h3 class="scramble" aria-label="kp_kominfo">kp_kominfo</h3>
           <p class="sub">Internal web system maintained during my Kerja Praktik placement at Kominfo: PHP backed by MySQL, built and used in a real working environment. · 2026</p>
         </div>
         <span class="go">view <span class="arr">→</span></span>
       </a>
 
-      <p class="course-label reveal">more · coursework</p>
+      <p class="course-label reveal">(coursework.)</p>
       <div class="course reveal">
         <a href="https://github.com/ramizakamala/QuestFirebase_006" target="_blank" rel="noopener"><span class="t">Quest · Firebase (Kotlin)</span><span class="y">2025</span></a>
         <a href="https://github.com/ramizakamala/UASPAW_-20220140006-" target="_blank" rel="noopener"><span class="t">UAS · Web App (JavaScript)</span><span class="y">2024</span></a>
@@ -557,7 +414,7 @@
   <!-- EDUCATION -->
   <section id="education">
     <div class="wrap">
-      <p class="mono reveal">04 / education</p>
+      <div class="sec-idx reveal"><span class="mono">(education.)</span><span class="snum">[ N.04 ]</span></div>
       <h2 class="section-title reveal" style="margin-bottom:36px;">Where I'm learning</h2>
       <div class="edu-grid">
         <div class="edu-item reveal">
@@ -581,13 +438,32 @@
   <!-- CONTACT -->
   <section id="contact" class="contact">
     <div class="wrap">
-      <p class="mono reveal">05 / contact</p>
-      <h2 class="reveal">Have a project, an opening, or an idea?</h2>
+      <div class="sec-idx reveal"><span class="mono">(contact.)</span><span class="snum">[ N.05 ]</span></div>
+      <h2 class="reveal">Have a project in mind?</h2>
       <p class="sub reveal">My inbox is open. If something's brewing, let's talk.</p>
-      <div class="contact-list reveal">
-        <a href="mailto:mizarakamala@gmail.com"><span class="cl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg>mizarakamala@gmail.com</span><span class="lbl">email</span></a>
-        <a href="https://github.com/ramizakamala" target="_blank" rel="noopener"><span class="cl"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.35.95.1-.74.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>github / ramizakamala <span class="arr">↗</span></span><span class="lbl">code</span></a>
-        <a href="https://www.instagram.com/mizakamala_" target="_blank" rel="noopener"><span class="cl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.5" r=".7" fill="currentColor" stroke="none"/></svg>instagram / @mizakamala_ <span class="arr">↗</span></span><span class="lbl">social</span></a>
+      <div class="contact-grid">
+        <div>
+          <div class="contact-list reveal">
+            <a href="mailto:mizarakamala@gmail.com"><span class="cl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg>mizarakamala@gmail.com</span><span class="lbl">email</span></a>
+            <a href="https://github.com/ramizakamala" target="_blank" rel="noopener"><span class="cl"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.35.95.1-.74.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>github / ramizakamala <span class="arr">↗</span></span><span class="lbl">code</span></a>
+            <a href="https://www.instagram.com/mizakamala_" target="_blank" rel="noopener"><span class="cl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.5" r=".7" fill="currentColor" stroke="none"/></svg>instagram / @mizakamala_ <span class="arr">↗</span></span><span class="lbl">social</span></a>
+          </div>
+        </div>
+        <form class="cform reveal" id="cf" novalidate>
+          <div>
+            <label for="cfn">name</label>
+            <input id="cfn" name="name" type="text" required placeholder="your name">
+          </div>
+          <div>
+            <label for="cfe">email</label>
+            <input id="cfe" name="email" type="email" required placeholder="you@email.com">
+          </div>
+          <div class="full">
+            <label for="cfm">message</label>
+            <textarea id="cfm" name="message" required placeholder="tell me about your project or opening..."></textarea>
+          </div>
+          <button type="submit">send message <span aria-hidden="true">→</span></button>
+        </form>
       </div>
     </div>
   </section>
@@ -602,48 +478,183 @@
 </footer>
 
 <script>
-  // stagger reveal: when a section enters viewport, its elements appear in order
-  const staggerIO = new IntersectionObserver((entries)=>{
-    entries.forEach(en=>{
-      if(!en.isIntersecting) return;
-      const els = en.target.querySelectorAll('.reveal');
-      els.forEach((el,i)=>{
-        el.style.transitionDelay = Math.min(i,7) * 0.07 + 's';
-        el.classList.add('in');
-      });
-      staggerIO.unobserve(en.target);
-    });
-  },{threshold:.05,rootMargin:'0px 0px -3% 0px'});
-  document.querySelectorAll('header.hero, section[id], .statement').forEach(el=>staggerIO.observe(el));
+(function(){
+  document.documentElement.classList.add('js');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // scrollspy: highlight nav link of the section currently in view
-  const spyMap = {about:'about',skills:'skills',projects:'projects',education:'projects',contact:'contact'};
-  const navEls = document.querySelectorAll('.nav-links a, .mobile-menu a');
-  function setActive(name){
-    navEls.forEach(a=>a.classList.toggle('active', a.getAttribute('href') === '#'+name));
+  /* ---- intro loader ---- */
+  var loader = document.getElementById('loader');
+  var ldCount = document.getElementById('ldCount');
+  function boot(){
+    loader.classList.add('done');
+    setTimeout(function(){ if(loader.parentNode) loader.parentNode.removeChild(loader); }, 700);
+    init();
   }
-  const spyIO = new IntersectionObserver((entries)=>{
-    entries.forEach(en=>{ if(en.isIntersecting) setActive(spyMap[en.target.id]); });
-  },{rootMargin:'-38% 0px -55% 0px'});
-  Object.keys(spyMap).forEach(id=>{
-    const el = document.getElementById(id);
-    if(el) spyIO.observe(el);
-  });
+  if(reduced || sessionStorage.getItem('rk-loaded')){
+    boot();
+  } else {
+    var p = 0;
+    var t = setInterval(function(){
+      p += Math.random()*16 + 4;
+      if(p >= 100){ p = 100; clearInterval(t); sessionStorage.setItem('rk-loaded','1'); setTimeout(boot, 350); }
+      ldCount.textContent = String(Math.floor(p)).padStart(2,'0');
+    }, 55);
+    loader.addEventListener('click', function(){ clearInterval(t); ldCount.textContent='100'; sessionStorage.setItem('rk-loaded','1'); boot(); });
+  }
 
-  // close mobile menu on link tap
-  document.querySelectorAll('.mobile-menu a').forEach(a=>{
-    a.addEventListener('click',()=>{ document.getElementById('menu-toggle').checked=false; });
-  });
+  /* ---- helpers ---- */
+  function splitChars(root){
+    var textNodes = [];
+    (function collect(node){
+      var kids = Array.prototype.slice.call(node.childNodes);
+      kids.forEach(function(child){
+        if(child.nodeType === 3){ if(child.textContent.trim()) textNodes.push(child); }
+        else if(child.nodeType === 1){ collect(child); }
+      });
+    })(root);
+    textNodes.forEach(function(tn){
+      var frag = document.createDocumentFragment();
+      var idx = 0;
+      String(tn.textContent).split('').forEach(function(c){
+        if(c === ' '){ frag.appendChild(document.createTextNode(' ')); }
+        else{
+          var s = document.createElement('span');
+          s.className = 'ch';
+          s.style.setProperty('--i', idx);
+          s.textContent = c;
+          frag.appendChild(s);
+        }
+        idx++;
+      });
+      tn.parentNode.replaceChild(frag, tn);
+    });
+  }
 
-  // chrome auto-hide: hide top bar + nav when scrolling down, show on scroll up
-  const chrome = document.getElementById('chrome');
-  let lastY = window.scrollY;
-  window.addEventListener('scroll',()=>{
-    const y = window.scrollY;
-    if(y > 180 && y > lastY + 6){ chrome.classList.add('hide'); }
-    else if(y < lastY - 6 || y < 180){ chrome.classList.remove('hide'); }
-    lastY = y;
-  },{passive:true});
+  var CHARS = '!<>-_\\/[]{}~=+*^?#$%&@0123456789ABCDEF';
+  function scrambleRun(el){
+    var target = el.getAttribute('data-text') || el.textContent;
+    var len = target.length;
+    var frame = 0, total = 26;
+    if(el._st) clearInterval(el._st);
+    el._st = setInterval(function(){
+      var out = '';
+      for(var i=0;i<len;i++){
+        var c = target.charAt(i);
+        out += (c === ' ' || frame >= total * ((i + 0.7) / len)) ? c : CHARS.charAt((Math.random()*CHARS.length)|0);
+      }
+      el.textContent = out;
+      frame++;
+      if(frame >= total){ clearInterval(el._st); el.textContent = target; }
+    }, 30);
+  }
+
+  function init(){
+    /* letter-split on hero name */
+    var name = document.querySelector('.name');
+    if(name) splitChars(name);
+
+    /* stagger reveal + scrollspy */
+    var staggerIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(!en.isIntersecting) return;
+        var els = en.target.querySelectorAll('.reveal');
+        els.forEach(function(el){ el.classList.add('in'); });
+        staggerIO.unobserve(en.target);
+      });
+    },{threshold:.05,rootMargin:'0px 0px -3% 0px'});
+    document.querySelectorAll('header.hero, section[id], .statement').forEach(function(el){ staggerIO.observe(el); });
+
+    /* reveal anything already inside viewport (hero at top) */
+    function revealInView(scope){
+      var r = scope.getBoundingClientRect();
+      if(r.top < innerHeight * .92 && r.bottom > 0){
+        scope.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+        return true;
+      }
+      return false;
+    }
+    var hero = document.querySelector('header.hero');
+    if(hero) revealInView(hero);
+
+    var spyMap = {about:'about',skills:'skills',projects:'projects',education:'projects',contact:'contact'};
+    var navEls = document.querySelectorAll('.nav-links a, .mobile-menu a');
+    function setActive(name2){
+      navEls.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href') === '#'+name2); });
+    }
+    var spyIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting) setActive(spyMap[en.target.id]); });
+    },{rootMargin:'-38% 0px -55% 0px'});
+    Object.keys(spyMap).forEach(function(id){
+      var el = document.getElementById(id);
+      if(el) spyIO.observe(el);
+    });
+
+    /* scramble on scroll-in + hover */
+    document.querySelectorAll('.scramble').forEach(function(el){
+      el.setAttribute('data-text', el.textContent.trim());
+      var so = new IntersectionObserver(function(es){
+        es.forEach(function(e){
+          if(e.isIntersecting){ scrambleRun(el); so.unobserve(el); }
+        });
+      },{threshold:.4});
+      so.observe(el);
+      el.addEventListener('mouseenter', function(){ scrambleRun(el); });
+    });
+
+    /* stats counter */
+    var targets = [40, 7, 3];
+    var ci = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(!en.isIntersecting) return;
+        var idx = en.target.getAttribute('data-i')|0;
+        var end = targets[idx];
+        var t0 = null;
+        function tick(ts){
+          if(!t0) t0 = ts;
+          var pr = Math.min((ts - t0) / 1300, 1);
+          var eased = 1 - Math.pow(1 - pr, 3);
+          en.target.textContent = String(Math.round(eased * end));
+          if(pr < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+        ci.unobserve(en.target);
+      });
+    },{threshold:.6});
+    [0,1,2].forEach(function(i){
+      var el = document.getElementById('ct'+i);
+      if(el){ el.setAttribute('data-i', i); ci.observe(el); }
+    });
+
+    /* chrome auto-hide */
+    var chrome = document.getElementById('chrome');
+    var lastY = window.scrollY;
+    window.addEventListener('scroll', function(){
+      var y = window.scrollY;
+      if(y > 180 && y > lastY + 6){ chrome.classList.add('hide'); }
+      else if(y < lastY - 6 || y < 180){ chrome.classList.remove('hide'); }
+      lastY = y;
+    },{passive:true});
+
+    /* mobile menu */
+    document.querySelectorAll('.mobile-menu a').forEach(function(a){
+      a.addEventListener('click', function(){ document.getElementById('menu-toggle').checked = false; });
+    });
+
+    /* contact form -> mailto */
+    var cf = document.getElementById('cf');
+    if(cf){
+      cf.addEventListener('submit', function(e){
+        e.preventDefault();
+        var n = document.getElementById('cfn').value.trim();
+        var m = document.getElementById('cfm').value.trim();
+        if(!n || !m) return;
+        var subject = encodeURIComponent('Project inquiry from ' + n);
+        var body = encodeURIComponent(m);
+        window.location.href = 'mailto:mizarakamala@gmail.com?subject=' + subject + '&body=' + body;
+      });
+    }
+  }
+})();
 </script>
 </body>
 </html>
