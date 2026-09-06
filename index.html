@@ -146,12 +146,16 @@
   .stat .num em{font-style:normal;color:var(--accent);}
   .stat .lbl{display:block;margin-top:8px;font-family:var(--font-mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);}
 
-  /* ---------- skills ---------- */
-  .skill-rows{border-top:1px solid var(--line);margin-top:36px;}
-  .skill-row{display:grid;grid-template-columns:190px 1fr;gap:32px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline;}
-  .skill-row h3{font-family:var(--font-mono);font-size:.72rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);}
-  .skill-row p{font-size:1.04rem;color:var(--ink);}
-  .skill-row p span{color:var(--faint);}
+  /* ---------- skills (stack with receipts) ---------- */
+  .skill-rows{margin-top:36px;}
+  .skill-row{display:grid;grid-template-columns:250px 1fr 24px;gap:20px;padding:22px 8px;border-bottom:1px solid var(--line);align-items:baseline;transition:background .18s,padding-left .18s;}
+  a.skill-row:hover{background:var(--paper);padding-left:18px;}
+  .sk{font-family:var(--font-head);font-size:1.05rem;font-weight:600;letter-spacing:-.01em;color:var(--ink);}
+  a.skill-row:hover .sk{color:var(--accent);}
+  .sx{color:var(--muted);font-size:.93rem;max-width:58ch;}
+  .sx b{color:var(--ink);font-weight:600;}
+  .skill-row .arr{color:var(--accent);opacity:0;transform:translate(-5px,0);transition:opacity .18s,transform .18s;font-size:.95rem;}
+  a.skill-row:hover .arr{opacity:1;transform:none;}
 
   /* ---------- projects ---------- */
   .project{border-top:1px solid var(--line-strong);padding:60px 0 0;margin-top:60px;}
@@ -236,9 +240,9 @@
     section{padding:64px 0;}
     .hero{padding-top:158px;}
     .statement{padding:10px 0 64px;}
-    .hero-grid,.p-grid,.about-grid,.edu-grid{grid-template-columns:1fr;gap:36px;}
-    .contact-grid{grid-template-columns:1fr;gap:36px;}
-    .skill-row{grid-template-columns:1fr;gap:6px;}
+    .hero-grid,.p-grid,.about-grid,.edu-grid,.contact-grid{grid-template-columns:1fr;gap:36px;}
+    .skill-row{grid-template-columns:1fr;gap:4px;}
+    .skill-row .arr{display:none;}
     .course,.stats,.cform{grid-template-columns:1fr;}
     .stat+.stat{border-left:none;padding-left:0;border-top:1px solid var(--line);}
     .foot-inner .motto{display:none;}
@@ -271,7 +275,7 @@
       <a class="logo" href="#top">ramiza<span class="dot">.</span></a>
       <div class="nav-links">
         <a href="#about">about</a>
-        <a href="#skills">skills</a>
+        <a href="#skills">stack</a>
         <a href="#projects">projects</a>
         <a class="cta" href="#contact">contact</a>
       </div>
@@ -279,7 +283,7 @@
     </div>
     <div class="mobile-menu">
       <a href="#about">about</a>
-      <a href="#skills">skills</a>
+      <a href="#skills">stack</a>
       <a href="#projects">projects</a>
       <a href="#contact">contact</a>
     </div>
@@ -367,13 +371,14 @@
   <!-- SKILLS -->
   <section id="skills">
     <div class="wrap">
-      <div class="sec-idx reveal"><span class="mono">(skills.)</span><span class="snum">[ N.02 ]</span></div>
-      <h2 class="section-title reveal">What I work with</h2>
-      <div class="skill-rows">
-        <div class="skill-row reveal"><h3>frontend</h3><p>HTML · CSS · JavaScript · React</p></div>
-        <div class="skill-row reveal"><h3>backend</h3><p>PHP · Laravel · Python · REST API</p></div>
-        <div class="skill-row reveal"><h3>database</h3><p>MySQL · SQLite · Firebase · Room</p></div>
-        <div class="skill-row reveal"><h3>also</h3><p>Kotlin · C++ · Git &amp; GitHub</p></div>
+      <div class="sec-idx reveal"><span class="mono">(stack.)</span><span class="snum">[ N.02 ]</span></div>
+      <h2 class="section-title reveal">Stack, with receipts</h2>
+      <div class="skill-rows" style="margin-top:36px;">
+        <a class="skill-row reveal" href="https://github.com/ramizakamala/company-profile-masjid" target="_blank" rel="noopener"><span class="sk">react · vite</span><span class="sx">client company profile · <b>al-manshur islamic center</b>, 2026</span><span class="arr">↗</span></a>
+        <a class="skill-row reveal" href="https://github.com/ramizakamala/kopdes-inventory" target="_blank" rel="noopener"><span class="sk">laravel · sqlite</span><span class="sx">village cooperative inventory · <b>SIMPERDES</b>, 2026</span><span class="arr">↗</span></a>
+        <a class="skill-row reveal" href="https://github.com/ramizakamala/kp_kominfo" target="_blank" rel="noopener"><span class="sk">php · mysql</span><span class="sx">internal production system · <b>Kominfo</b> internship, 2026</span><span class="arr">↗</span></a>
+        <a class="skill-row reveal" href="https://github.com/ramizakamala/QuestFirebase_006" target="_blank" rel="noopener"><span class="sk">kotlin · firebase · room</span><span class="sx">android apps · <b>Quest</b> and coursework, 2024-25</span><span class="arr">↗</span></a>
+        <div class="skill-row reveal"><span class="sk">python · c++ · git</span><span class="sx">data structures, OOP, scripting, version control · coursework</span><span class="arr"></span></div>
       </div>
     </div>
   </section>
