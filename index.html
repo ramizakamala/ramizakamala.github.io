@@ -32,6 +32,8 @@
   .section-title{font-family:var(--font-head);font-weight:700;font-size:clamp(1.9rem,4vw,2.8rem);letter-spacing:-.02em;line-height:1.05;margin-top:10px;}
   .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease;}
   .reveal.in{opacity:1;transform:none;}
+  html:not(.js) .reveal{opacity:1;transform:none;}
+  html:not(.js) #loader{display:none;}
   .delay-1{transition-delay:.08s;}.delay-2{transition-delay:.16s;}.delay-3{transition-delay:.24s;}
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto;}
@@ -73,24 +75,32 @@
   .mobile-menu a:last-child{border-bottom:none;}
   #menu-toggle:checked ~ .mobile-menu{display:flex;}
 
-  /* ---------- hero: the work is the headline ---------- */
-  .hero{padding-top:160px;padding-bottom:26px;}
-  .h-byline{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);}
+  /* ---------- hero: frame (story) + panel (evidence) ---------- */
+  .hero{padding-top:158px;padding-bottom:44px;}
+  .h-byline{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-bottom:44px;}
   .h-byline b{color:var(--ink);font-weight:500;}
-  .h-index{margin-top:46px;border-bottom:1px solid var(--line-strong);}
-  .h-row{display:grid;grid-template-columns:76px 1fr auto;gap:20px;align-items:center;padding:32px 4px;border-top:1px solid var(--line-strong);}
-  .h-row .idx{font-family:var(--font-mono);font-size:.7rem;color:var(--faint);letter-spacing:.1em;transition:color .2s;}
-  .h-row .t{font-family:var(--font-head);font-weight:600;font-size:clamp(1.55rem,3.7vw,2.9rem);letter-spacing:-.02em;line-height:1.06;color:var(--ink);transition:transform .25s ease,color .2s;}
-  .h-row .meta{font-family:var(--font-mono);font-size:.64rem;color:var(--faint);letter-spacing:.1em;text-transform:uppercase;text-align:right;}
-  .h-row .go{color:var(--accent);opacity:0;transform:translateX(-8px);transition:opacity .2s,transform .25s;font-size:1.3rem;text-align:right;}
-  .h-row:hover .t{color:var(--accent);transform:translateX(12px);}
-  .h-row:hover .idx{color:var(--accent);}
-  .h-row:hover .go{opacity:1;transform:none;}
-  .h-intro{margin-top:40px;max-width:62ch;color:var(--muted);font-size:1.04rem;}
-  .h-intro b{color:var(--ink);font-weight:600;}
-  .h-note{margin-top:16px;font-size:1rem;}
-  .h-note a{color:var(--accent);font-weight:500;border-bottom:1px solid var(--accent-soft);transition:border-color .18s;}
-  .h-note a:hover{border-color:var(--accent);}
+  .hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:64px;align-items:center;}
+  .h-head{font-family:var(--font-head);font-weight:700;font-size:clamp(2.3rem,4.8vw,3.7rem);letter-spacing:-.028em;line-height:1.02;color:var(--ink);}
+  .h-head em{font-style:normal;color:var(--accent);}
+  .h-sub{margin-top:22px;color:var(--muted);font-size:1.03rem;max-width:52ch;}
+  .h-sub b{color:var(--ink);font-weight:600;}
+  .h-cta{display:flex;gap:14px;align-items:center;margin-top:30px;flex-wrap:wrap;}
+  .btn{font-size:.95rem;font-weight:500;padding:12px 22px;border-radius:var(--radius-sm);border:1px solid transparent;transition:background .18s,color .18s,transform .18s;display:inline-flex;align-items:center;gap:8px;}
+  .btn:hover{transform:translateY(-1px);}
+  .btn-solid{background:var(--accent);color:#fff;}
+  .btn-solid:hover{background:var(--accent-deep);}
+  .btn-ghost{background:var(--paper);border-color:var(--line-strong);color:var(--ink);}
+  .btn-ghost:hover{border-color:var(--ink);}
+  .h-panel{border:1px solid var(--line-strong);border-radius:var(--radius);overflow:hidden;background:var(--paper);box-shadow:0 1px 2px rgba(26,28,32,.04),0 26px 50px -34px rgba(26,28,32,.3);}
+  .h-panel .ph{font-family:var(--font-mono);font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);padding:11px 18px;border-bottom:1px solid var(--line);background:#fbfaf7;}
+  .h-w{display:grid;grid-template-columns:1fr auto;gap:8px 18px;padding:17px 18px;border-top:1px solid var(--line);align-items:baseline;transition:background .18s;}
+  .h-w:first-of-type{border-top:none;}
+  .h-w:hover{background:#f5f4ee;}
+  .h-w .wn{font-family:var(--font-head);font-weight:600;font-size:1.08rem;letter-spacing:-.01em;color:var(--ink);transition:color .18s;}
+  .h-w:hover .wn{color:var(--accent);}
+  .h-w .wk{grid-column:1;font-size:.8rem;color:var(--muted);}
+  .h-w .go{grid-column:2;grid-row:1/3;align-self:center;color:var(--accent);font-size:1.05rem;opacity:.5;transition:opacity .18s,transform .18s;}
+  .h-w:hover .go{opacity:1;transform:translate(2px,-2px);}
   .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
 
   /* ---------- statement ---------- */
@@ -215,11 +225,9 @@
     section{padding:64px 0;}
     .hero{padding-top:158px;}
     .statement{padding:10px 0 64px;}
-    .about-grid,.edu-grid,.contact-grid{grid-template-columns:1fr;gap:36px;}
+    .about-grid,.edu-grid,.contact-grid,.hero-grid{grid-template-columns:1fr;gap:36px;}
     .skill-row{grid-template-columns:1fr;gap:4px;}
     .skill-row .arr{display:none;}
-    .h-row{grid-template-columns:46px 1fr;padding:22px 2px;}
-    .h-row .meta,.h-row .go{display:none;}
     .course,.stats,.cform{grid-template-columns:1fr;}
     .stat+.stat{border-left:none;padding-left:0;border-top:1px solid var(--line);}
     .foot-inner .motto{display:none;}
@@ -268,33 +276,39 @@
 
 <main id="top">
 
-  <!-- HERO: the work is the headline -->
+  <!-- HERO: story (frame) + work (evidence) -->
   <header class="hero">
     <div class="wrap">
       <h1 class="vh">Ramiza Kamala Tatsuru - Web Developer Portfolio</h1>
       <p class="h-byline reveal">ramiza kamala tatsuru · <b>web developer</b> · yogyakarta, id</p>
-      <nav class="h-index" aria-label="featured work">
-        <a class="h-row reveal" href="https://github.com/ramizakamala/company-profile-masjid" target="_blank" rel="noopener">
-          <span class="idx">[ 01 ]</span>
-          <span class="t">a mosque's company profile</span>
-          <span class="meta">client project · react · 2026</span>
-          <span class="go">↗</span>
-        </a>
-        <a class="h-row reveal" href="https://github.com/ramizakamala/kopdes-inventory" target="_blank" rel="noopener">
-          <span class="idx">[ 02 ]</span>
-          <span class="t">a village cooperative's inventory</span>
-          <span class="meta">real system · laravel · 2026</span>
-          <span class="go">↗</span>
-        </a>
-        <a class="h-row reveal" href="https://github.com/ramizakamala/kp_kominfo" target="_blank" rel="noopener">
-          <span class="idx">[ 03 ]</span>
-          <span class="t">production code at Kominfo</span>
-          <span class="meta">internship · php · 2026</span>
-          <span class="go">↗</span>
-        </a>
-      </nav>
-      <p class="h-intro reveal">I'm Ramiza, an IT student at UMY who learns by shipping real things, not tutorials. One project came from a client's PRD, one from a village cooperative's daily problem, one from an internship desk. Lately I build with <b>React</b> and <b>Laravel</b>.</p>
-      <p class="h-note reveal"><a href="#contact">open for freelance &amp; internship →</a></p>
+      <div class="hero-grid">
+        <div>
+          <p class="h-head reveal">Websites &amp; systems for <em>real places</em>.</p>
+          <p class="h-sub reveal">A mosque's company profile, a village cooperative's inventory system, and an office's internal tool. I'm Ramiza, an IT student at UMY who ships real work instead of tutorials. Lately building with <b>React</b> and <b>Laravel</b>.</p>
+          <div class="h-cta reveal">
+            <a class="btn btn-solid" href="#contact">open for freelance &amp; internship →</a>
+            <a class="btn btn-ghost" href="https://github.com/ramizakamala" target="_blank" rel="noopener">github ↗</a>
+          </div>
+        </div>
+        <div class="h-panel reveal" aria-label="recent work">
+          <p class="ph">(recent work.)</p>
+          <a class="h-w" href="https://github.com/ramizakamala/company-profile-masjid" target="_blank" rel="noopener">
+            <span class="wn">Al-Manshur Islamic Center</span>
+            <span class="wk">client company profile · react · 2026</span>
+            <span class="go">↗</span>
+          </a>
+          <a class="h-w" href="https://github.com/ramizakamala/kopdes-inventory" target="_blank" rel="noopener">
+            <span class="wn">SIMPERDES</span>
+            <span class="wk">village cooperative inventory · laravel · 2026</span>
+            <span class="go">↗</span>
+          </a>
+          <a class="h-w" href="https://github.com/ramizakamala/kp_kominfo" target="_blank" rel="noopener">
+            <span class="wn">kp_kominfo</span>
+            <span class="wk">production system · php · internship 2026</span>
+            <span class="go">↗</span>
+          </a>
+        </div>
+      </div>
     </div>
   </header>
 
