@@ -43,6 +43,7 @@
   img{max-width:100%;display:block;}
   .wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px;}
   section{padding:88px 0;position:relative;}
+  section[id],header[id]{scroll-margin-top:104px;}
   .mono{
     font-family:var(--font-mono);
     font-size:.72rem;
@@ -68,9 +69,20 @@
     *{transition-delay:0s!important;}
   }
 
-  /* ---------- nav ---------- */
+  /* ---------- top chrome: code-bar + nav ---------- */
+  .chrome{position:fixed;top:0;left:0;right:0;z-index:900;transition:transform .38s ease;}
+  .chrome.hide{transform:translateY(-100%);}
+  .topbar{
+    background:var(--ink);color:rgba(255,255,255,.72);
+    font-family:var(--font-mono);font-size:.62rem;
+    letter-spacing:.22em;text-transform:uppercase;
+    height:26px;display:flex;align-items:center;justify-content:space-between;
+    padding:0 32px;
+  }
+  .topbar .slash{color:#5eead4;}
+  .topbar .year{color:#5eead4;}
   nav{
-    position:fixed;top:0;left:0;right:0;z-index:900;
+    position:relative;
     background:rgba(247,246,241,.86);
     -webkit-backdrop-filter:blur(14px);
     backdrop-filter:blur(14px);
@@ -107,7 +119,7 @@
   #menu-toggle:checked ~ .mobile-menu{display:flex;}
 
   /* ---------- hero ---------- */
-  .hero{padding-top:150px;padding-bottom:30px;}
+  .hero{padding-top:182px;padding-bottom:30px;}
   .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
   .hero-eyebrow{display:flex;align-items:center;gap:10px;}
   .hero-eyebrow::before{content:"";width:26px;height:1px;background:var(--accent);}
@@ -178,6 +190,28 @@
     text-align:center;
   }
   .browser img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top center;}
+
+  /* line-mask reveal for big display text */
+  .name .line,.statement .line{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em;}
+  .name .line-in,.statement .line-in{
+    display:block;transform:translateY(108%);
+    transition:transform .9s cubic-bezier(.19,1,.22,1);
+  }
+  .name.reveal,.statement .reveal{opacity:1;transform:none;transition:none;}
+  .name.in .line:nth-child(1) .line-in{transition-delay:.05s;transform:none;}
+  .name.in .line:nth-child(2) .line-in{transition-delay:.16s;transform:none;}
+  .statement h2.in .line:nth-child(1) .line-in{transform:none;}
+  .statement h2.in .line:nth-child(2) .line-in{transition-delay:.12s;transform:none;}
+
+  /* ---------- statement ---------- */
+  .statement{padding:30px 0 96px;}
+  .statement h2{
+    font-family:var(--font-head);font-weight:700;
+    font-size:clamp(2.3rem,7.6vw,6rem);
+    line-height:.99;letter-spacing:-.035em;
+  }
+  .statement h2 .dim{color:var(--muted);font-weight:600;}
+  .statement h2 .p-dot{color:var(--accent);}
 
   /* ---------- about ---------- */
   .about-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:64px;align-items:start;}
@@ -323,8 +357,10 @@
   @media (max-width:920px){
     .nav-links{display:none;}
     .burger{display:flex;}
+    .topbar{padding:0 22px;font-size:.56rem;letter-spacing:.16em;}
     section{padding:64px 0;}
-    .hero{padding-top:120px;}
+    .hero{padding-top:156px;}
+    .statement{padding:10px 0 64px;}
     .hero-grid{grid-template-columns:1fr;gap:48px;}
     .p-grid{grid-template-columns:1fr;gap:28px;}
     .p-shot.tall img{aspect-ratio:16/10;max-height:none;}
@@ -345,6 +381,11 @@
 </head>
 <body>
 
+<div class="chrome" id="chrome">
+  <div class="topbar" aria-hidden="true">
+    <span><span class="slash">/</span>web-developer · yogyakarta, id</span>
+    <span class="year">/2026</span>
+  </div>
 <nav>
   <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-hidden="true">
   <div class="nav-inner">
@@ -364,6 +405,7 @@
     <a href="#contact">contact</a>
   </div>
 </nav>
+</div>
 
 <main id="top">
 
@@ -373,7 +415,10 @@
       <div class="hero-grid">
         <div>
           <p class="hero-eyebrow mono reveal">web developer · yogyakarta, id</p>
-          <h1 class="name reveal">Ramiza Kamala<br>Tatsuru</h1>
+          <h1 class="name reveal">
+            <span class="line"><span class="line-in">Ramiza Kamala</span></span>
+            <span class="line"><span class="line-in">Tatsuru</span></span>
+          </h1>
           <p class="hero-role reveal">I build <b>clean, functional</b> things for the web.</p>
           <p class="hero-lead reveal">Final-year IT student at UMY who turns real needs into working sites and apps: a client company profile in <b>React</b>, a village cooperative inventory system in <b>Laravel</b>, and production code from an internship at <b>Kominfo</b>.</p>
           <div class="cta-row reveal">
@@ -399,6 +444,16 @@
       </div>
     </div>
   </header>
+
+  <!-- STATEMENT -->
+  <section class="statement" aria-label="motto">
+    <div class="wrap">
+      <h2 class="reveal">
+        <span class="line"><span class="line-in">clean code,</span></span>
+        <span class="line"><span class="line-in"><span class="dim">calm interfaces</span><span class="p-dot">.</span></span></span>
+      </h2>
+    </div>
+  </section>
 
   <!-- ABOUT -->
   <section id="about">
@@ -559,7 +614,7 @@
       staggerIO.unobserve(en.target);
     });
   },{threshold:.05,rootMargin:'0px 0px -3% 0px'});
-  document.querySelectorAll('header.hero, section[id]').forEach(el=>staggerIO.observe(el));
+  document.querySelectorAll('header.hero, section[id], .statement').forEach(el=>staggerIO.observe(el));
 
   // scrollspy: highlight nav link of the section currently in view
   const spyMap = {about:'about',skills:'skills',projects:'projects',education:'projects',contact:'contact'};
@@ -579,6 +634,16 @@
   document.querySelectorAll('.mobile-menu a').forEach(a=>{
     a.addEventListener('click',()=>{ document.getElementById('menu-toggle').checked=false; });
   });
+
+  // chrome auto-hide: hide top bar + nav when scrolling down, show on scroll up
+  const chrome = document.getElementById('chrome');
+  let lastY = window.scrollY;
+  window.addEventListener('scroll',()=>{
+    const y = window.scrollY;
+    if(y > 180 && y > lastY + 6){ chrome.classList.add('hide'); }
+    else if(y < lastY - 6 || y < 180){ chrome.classList.remove('hide'); }
+    lastY = y;
+  },{passive:true});
 </script>
 </body>
 </html>
