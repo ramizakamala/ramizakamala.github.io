@@ -74,9 +74,9 @@
   #menu-toggle:checked ~ .mobile-menu{display:flex;}
 
   /* ---------- hero ---------- */
-  .hero{padding-top:186px;padding-bottom:40px;}
-  .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
-  h1.name{font-family:var(--font-head);font-weight:700;font-size:clamp(2.7rem,6.4vw,4.6rem);line-height:1.0;letter-spacing:-.03em;margin-bottom:20px;}
+  .hero{padding-top:186px;padding-bottom:44px;}
+  h1.name{font-family:var(--font-head);font-weight:700;font-size:clamp(3rem,8.4vw,6.4rem);line-height:.98;letter-spacing:-.03em;margin-bottom:40px;}
+  .hero-under{display:grid;grid-template-columns:1.5fr .75fr;gap:64px;align-items:end;}
   .name.reveal{opacity:1;transform:none;transition:none;}
   .name .line{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em;}
   .name .ch,.statement .ch{display:inline-block;transform:translateY(118%);}
@@ -121,7 +121,7 @@
   @keyframes blink{50%{opacity:0;}}
 
   /* ---------- statement (line-mask) ---------- */
-  .statement{padding:20px 0 100px;}
+  .statement{padding:20px 0 100px;background:var(--paper);}
   .statement .line{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em;}
   .statement .reveal{opacity:1;transform:none;transition:none;}
   .statement h2{font-family:var(--font-head);font-weight:700;font-size:clamp(2.3rem,7.6vw,6rem);line-height:.99;letter-spacing:-.035em;}
@@ -149,7 +149,7 @@
   /* ---------- skills (stack with receipts) ---------- */
   .skill-rows{margin-top:36px;}
   .skill-row{display:grid;grid-template-columns:250px 1fr 24px;gap:20px;padding:22px 8px;border-bottom:1px solid var(--line);align-items:baseline;transition:background .18s,padding-left .18s;}
-  a.skill-row:hover{background:var(--paper);padding-left:18px;}
+  a.skill-row:hover{background:var(--bg);padding-left:18px;}
   .sk{font-family:var(--font-head);font-size:1.05rem;font-weight:600;letter-spacing:-.01em;color:var(--ink);}
   a.skill-row:hover .sk{color:var(--accent);}
   .sx{color:var(--muted);font-size:.93rem;max-width:58ch;}
@@ -158,21 +158,21 @@
   a.skill-row:hover .arr{opacity:1;transform:none;}
 
   /* ---------- projects ---------- */
-  .project{border-top:1px solid var(--line-strong);padding:60px 0 0;margin-top:60px;}
+  .project{border-top:1px solid var(--line-strong);padding:64px 0 0;margin-top:64px;}
   .project:first-of-type{margin-top:0;padding-top:0;border-top:none;}
-  .p-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;}
   .p-meta{font-family:var(--font-mono);font-size:.7rem;color:var(--faint);letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px;}
   .p-meta b{color:var(--accent);font-weight:500;}
-  .p-title{font-family:var(--font-head);font-weight:700;font-size:clamp(1.5rem,3vw,2.1rem);letter-spacing:-.02em;line-height:1.1;}
-  .p-desc{color:var(--muted);margin-top:14px;max-width:52ch;}
+  .p-title{font-family:var(--font-head);font-weight:700;font-size:clamp(1.9rem,4.4vw,3.3rem);letter-spacing:-.025em;line-height:1.04;}
+  .p-body{margin-top:20px;max-width:70ch;}
+  .p-desc{color:var(--muted);margin-top:0;font-size:1.02rem;}
   .p-desc b{color:var(--ink);font-weight:600;}
-  .p-tags{margin-top:16px;font-size:.9rem;color:var(--faint);}
+  .p-tags{margin-top:18px;font-size:.9rem;color:var(--faint);}
   .p-link{display:inline-flex;align-items:center;gap:8px;margin-top:20px;color:var(--accent);font-weight:500;font-size:.98rem;border-bottom:1px solid var(--accent-soft);transition:border-color .18s;}
   .p-link:hover{border-color:var(--accent);}
   .p-link .arr{transition:transform .18s;}
   .p-link:hover .arr{transform:translate(3px,-3px);}
-  .p-shot{border:1px solid var(--line-strong);border-radius:var(--radius);overflow:hidden;background:var(--paper);box-shadow:0 1px 2px rgba(26,28,32,.04),0 24px 48px -32px rgba(26,28,32,.25);}
-  .p-shot img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top center;}
+  .p-shot{border:1px solid var(--line-strong);border-radius:var(--radius);overflow:hidden;background:var(--paper);margin-top:36px;box-shadow:0 1px 2px rgba(26,28,32,.04),0 24px 48px -32px rgba(26,28,32,.25);}
+  .p-shot img{width:100%;aspect-ratio:21/9;object-fit:cover;object-position:top center;}
   .p-row{display:grid;grid-template-columns:64px 1fr auto;gap:24px;align-items:baseline;padding:28px 0;border-bottom:1px solid var(--line);}
   .p-row:first-of-type{border-top:1px solid var(--line-strong);margin-top:10px;}
   .p-row .idx{font-family:var(--font-mono);font-size:.72rem;color:var(--faint);}
@@ -240,7 +240,7 @@
     section{padding:64px 0;}
     .hero{padding-top:158px;}
     .statement{padding:10px 0 64px;}
-    .hero-grid,.p-grid,.about-grid,.edu-grid,.contact-grid{grid-template-columns:1fr;gap:36px;}
+    .hero-under,.about-grid,.edu-grid,.contact-grid{grid-template-columns:1fr;gap:36px;}
     .skill-row{grid-template-columns:1fr;gap:4px;}
     .skill-row .arr{display:none;}
     .course,.stats,.cform{grid-template-columns:1fr;}
@@ -295,12 +295,12 @@
   <!-- HERO -->
   <header class="hero">
     <div class="wrap">
-      <div class="hero-grid">
+      <h1 class="name reveal">
+        <span class="line">Ramiza Kamala</span>
+        <span class="line"><span class="dim">Tatsuru</span></span>
+      </h1>
+      <div class="hero-under">
         <div>
-          <h1 class="name reveal">
-            <span class="line">Ramiza Kamala</span>
-            <span class="line"><span class="dim">Tatsuru</span></span>
-          </h1>
           <p class="hero-role reveal delay-1">I build <b>clean, functional</b> things for the web.</p>
           <p class="hero-lead reveal delay-2">Final-year IT student at UMY who turns real needs into working sites and apps: a client company profile in <b>React</b>, a village cooperative inventory system in <b>Laravel</b>, and production code from an internship at <b>Kominfo</b>.</p>
           <div class="cta-row reveal delay-3">
@@ -369,7 +369,7 @@
   </section>
 
   <!-- SKILLS -->
-  <section id="skills">
+  <section id="skills" style="background:var(--paper);">
     <div class="wrap">
       <div class="sec-idx reveal"><span class="mono">(stack.)</span><span class="snum">[ N.02 ]</span></div>
       <h2 class="section-title reveal">Stack, with receipts</h2>
@@ -389,33 +389,29 @@
       <div class="sec-idx reveal"><span class="mono">(projects.)</span><span class="snum">[ N.03 ]</span></div>
       <h2 class="section-title reveal">Selected work</h2>
 
-      <article class="project reveal">
-        <div class="p-grid">
-          <div class="p-shot">
-            <img src="shots/masjid.jpg" alt="Al-Manshur Islamic Center website, home section">
-          </div>
-          <div>
-            <p class="p-meta"><b>[ N.001 ]</b> · client project · 2026</p>
-            <h3 class="p-title scramble" aria-label="Al-Manshur Islamic Center">Al-Manshur Islamic Center</h3>
-            <p class="p-desc">The client handed me a PRD for their mosque's company profile and needed it shipped. I built the full multi-page site in React + Vite: programs, events, articles, gallery, donation and contact, with content structured so they can swap mock data for real updates.</p>
-            <p class="p-tags">react · vite · responsive</p>
-            <a class="p-link" href="https://github.com/ramizakamala/company-profile-masjid" target="_blank" rel="noopener">view on github <span class="arr">↗</span></a>
-          </div>
+      <article class="project">
+        <p class="p-meta reveal">[ N.001 ] · client project · 2026</p>
+        <h3 class="p-title scramble reveal" aria-label="Al-Manshur Islamic Center">Al-Manshur Islamic Center</h3>
+        <div class="p-body reveal delay-1">
+          <p class="p-desc">The client handed me a PRD for their mosque's company profile and needed it shipped. I built the full multi-page site in React + Vite: programs, events, articles, gallery, donation and contact, with content structured so they can swap mock data for real updates.</p>
+          <p class="p-tags">react · vite · responsive</p>
+          <a class="p-link" href="https://github.com/ramizakamala/company-profile-masjid" target="_blank" rel="noopener">view on github <span class="arr">↗</span></a>
+        </div>
+        <div class="p-shot reveal delay-2">
+          <img src="shots/masjid.jpg" alt="Al-Manshur Islamic Center website, home section">
         </div>
       </article>
 
-      <article class="project reveal">
-        <div class="p-grid">
-          <div>
-            <p class="p-meta"><b>[ N.002 ]</b> · real system · 2026</p>
-            <h3 class="p-title scramble" aria-label="SIMPERDES">SIMPERDES</h3>
-            <p class="p-desc">A village cooperative kept stock, sales and reports scattered across paper and spreadsheets. I built one Laravel system to replace it: product and stock management, transactions, and role-based dashboards so admin, officers and management each see only what they need.</p>
-            <p class="p-tags">laravel · sqlite · role-based</p>
-            <a class="p-link" href="https://github.com/ramizakamala/kopdes-inventory" target="_blank" rel="noopener">view on github <span class="arr">↗</span></a>
-          </div>
-          <div class="p-shot">
-            <img src="shots/kopdes.jpg" alt="SIMPERDES cooperative website, home section">
-          </div>
+      <article class="project">
+        <p class="p-meta reveal">[ N.002 ] · real system · 2026</p>
+        <h3 class="p-title scramble reveal" aria-label="SIMPERDES">SIMPERDES</h3>
+        <div class="p-body reveal delay-1">
+          <p class="p-desc">A village cooperative kept stock, sales and reports scattered across paper and spreadsheets. I built one Laravel system to replace it: product and stock management, transactions, and role-based dashboards so admin, officers and management each see only what they need.</p>
+          <p class="p-tags">laravel · sqlite · role-based</p>
+          <a class="p-link" href="https://github.com/ramizakamala/kopdes-inventory" target="_blank" rel="noopener">view on github <span class="arr">↗</span></a>
+        </div>
+        <div class="p-shot reveal delay-2">
+          <img src="shots/kopdes.jpg" alt="SIMPERDES cooperative website, home section">
         </div>
       </article>
 
@@ -441,7 +437,7 @@
   </section>
 
   <!-- EDUCATION -->
-  <section id="education">
+  <section id="education" style="background:var(--paper);">
     <div class="wrap">
       <div class="sec-idx reveal"><span class="mono">(education.)</span><span class="snum">[ N.04 ]</span></div>
       <h2 class="section-title reveal" style="margin-bottom:36px;">Where I'm learning</h2>
