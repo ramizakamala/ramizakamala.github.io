@@ -73,58 +73,32 @@
   .mobile-menu a:last-child{border-bottom:none;}
   #menu-toggle:checked ~ .mobile-menu{display:flex;}
 
-  /* ---------- hero ---------- */
-  .hero{padding-top:186px;padding-bottom:44px;}
-  h1.name{font-family:var(--font-head);font-weight:700;font-size:clamp(3rem,8.4vw,6.4rem);line-height:.98;letter-spacing:-.03em;margin-bottom:40px;}
-  .hero-under{display:grid;grid-template-columns:1.5fr .75fr;gap:64px;align-items:end;}
-  .name.reveal{opacity:1;transform:none;transition:none;}
-  .name .line{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em;}
-  .name .ch,.statement .ch{display:inline-block;transform:translateY(118%);}
-  .name.in .ch,.statement h2.in .ch{transform:none;transition:transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i)*26ms);}
-  .name .dim{color:var(--muted);}
-  .hero-role{font-family:var(--font-head);font-weight:500;font-size:clamp(1.15rem,2vw,1.5rem);color:var(--muted);margin-bottom:22px;letter-spacing:-.01em;}
-  .hero-role b{color:var(--accent);font-weight:600;}
-  .hero-lead{color:var(--muted);max-width:46ch;font-size:1.02rem;}
-  .hero-lead b{color:var(--ink);font-weight:600;}
-  .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px;}
-  .btn{font-size:.95rem;font-weight:500;padding:11px 20px;border-radius:var(--radius-sm);border:1px solid transparent;transition:background .18s,color .18s,border-color .18s,transform .18s;display:inline-flex;align-items:center;gap:8px;}
-  .btn:hover{transform:translateY(-1px);}
-  .btn-solid{background:var(--accent);color:#fff;}
-  .btn-solid:hover{background:var(--accent-deep);}
-  .btn-ghost{background:var(--paper);border-color:var(--line-strong);color:var(--ink);}
-  .btn-ghost:hover{border-color:var(--ink);}
-  .hero-facts{display:flex;margin-top:38px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
-  .hero-facts div{flex:1;padding:12px 18px 12px 0;font-family:var(--font-mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);}
-  .hero-facts div+div{padding-left:18px;border-left:1px solid var(--line);}
-  .hero-facts b{display:block;color:var(--ink);font-family:var(--font-body);font-weight:600;font-size:.88rem;letter-spacing:0;text-transform:none;margin-top:3px;}
-  .browser{background:var(--paper);border:1px solid var(--line-strong);border-radius:var(--radius);overflow:hidden;box-shadow:0 1px 2px rgba(26,28,32,.05),0 30px 60px -35px rgba(26,28,32,.35);}
-  .browser-bar{display:flex;align-items:center;gap:14px;padding:10px 16px;border-bottom:1px solid var(--line);background:#fbfaf7;}
-  .dots{display:flex;gap:5px;}
-  .dots i{width:9px;height:9px;border-radius:50%;background:#e0ddd3;display:block;}
-  .dots i:first-child{background:#e8b4a8;}
-  .dots i:nth-child(2){background:#e6d9a8;}
-  .dots i:last-child{background:#b7d9b7;}
-  .browser-url{flex:1;background:#f1efe9;border:1px solid var(--line);border-radius:6px;padding:3px 12px;font-family:var(--font-mono);font-size:.68rem;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;}
-  .browser img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top center;}
+  /* ---------- hero: the work is the headline ---------- */
+  .hero{padding-top:160px;padding-bottom:26px;}
+  .h-byline{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);}
+  .h-byline b{color:var(--ink);font-weight:500;}
+  .h-index{margin-top:46px;border-bottom:1px solid var(--line-strong);}
+  .h-row{display:grid;grid-template-columns:76px 1fr auto;gap:20px;align-items:center;padding:32px 4px;border-top:1px solid var(--line-strong);}
+  .h-row .idx{font-family:var(--font-mono);font-size:.7rem;color:var(--faint);letter-spacing:.1em;transition:color .2s;}
+  .h-row .t{font-family:var(--font-head);font-weight:600;font-size:clamp(1.55rem,3.7vw,2.9rem);letter-spacing:-.02em;line-height:1.06;color:var(--ink);transition:transform .25s ease,color .2s;}
+  .h-row .meta{font-family:var(--font-mono);font-size:.64rem;color:var(--faint);letter-spacing:.1em;text-transform:uppercase;text-align:right;}
+  .h-row .go{color:var(--accent);opacity:0;transform:translateX(-8px);transition:opacity .2s,transform .25s;font-size:1.3rem;text-align:right;}
+  .h-row:hover .t{color:var(--accent);transform:translateX(12px);}
+  .h-row:hover .idx{color:var(--accent);}
+  .h-row:hover .go{opacity:1;transform:none;}
+  .h-note{margin-top:38px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:baseline;font-size:.95rem;color:var(--muted);}
+  .h-note b{color:var(--ink);font-weight:600;}
+  .h-note a{color:var(--accent);font-weight:500;border-bottom:1px solid var(--accent-soft);transition:border-color .18s;}
+  .h-note a:hover{border-color:var(--accent);}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
 
-  /* about.md file card */
-  .fcard{background:var(--paper);border:1px solid var(--line-strong);border-radius:var(--radius);overflow:hidden;box-shadow:0 1px 2px rgba(26,28,32,.05),0 30px 60px -35px rgba(26,28,32,.3);}
-  .fcard-bar{display:flex;align-items:center;gap:12px;padding:11px 16px;border-bottom:1px solid var(--line);background:#fbfaf7;}
-  .fcard-bar .fname{font-family:var(--font-mono);font-size:.68rem;color:var(--faint);letter-spacing:.04em;}
-  .fcard-body{padding:22px 24px 24px;font-family:var(--font-mono);font-size:.8rem;line-height:1.9;}
-  .fline{display:grid;grid-template-columns:74px 1fr;gap:14px;border-bottom:1px dashed var(--line);}
-  .fline:last-child{border-bottom:none;}
-  .fk{color:var(--faint);letter-spacing:.02em;}
-  .fv{color:var(--ink);}
-  .fv.ok{color:var(--accent);font-weight:500;}
-  .cur{display:inline-block;width:.55em;height:1.05em;background:var(--accent);margin-left:6px;vertical-align:text-bottom;animation:blink 1.1s steps(2) infinite;}
-  @keyframes blink{50%{opacity:0;}}
-
-  /* ---------- statement (line-mask) ---------- */
+  /* ---------- statement ---------- */
   .statement{padding:20px 0 100px;background:var(--paper);}
   .statement .line{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em;}
   .statement .reveal{opacity:1;transform:none;transition:none;}
   .statement h2{font-family:var(--font-head);font-weight:700;font-size:clamp(2.3rem,7.6vw,6rem);line-height:.99;letter-spacing:-.035em;}
+  .statement .ch{display:inline-block;transform:translateY(118%);}
+  .statement h2.in .ch{transform:none;transition:transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i)*26ms);}
   .statement h2 .dim{color:var(--muted);font-weight:600;}
   .statement h2 .p-dot{color:var(--accent);}
 
@@ -240,19 +214,20 @@
     section{padding:64px 0;}
     .hero{padding-top:158px;}
     .statement{padding:10px 0 64px;}
-    .hero-under,.about-grid,.edu-grid,.contact-grid{grid-template-columns:1fr;gap:36px;}
+    .about-grid,.edu-grid,.contact-grid{grid-template-columns:1fr;gap:36px;}
     .skill-row{grid-template-columns:1fr;gap:4px;}
     .skill-row .arr{display:none;}
+    .h-row{grid-template-columns:46px 1fr;padding:22px 2px;}
+    .h-row .meta,.h-row .go{display:none;}
     .course,.stats,.cform{grid-template-columns:1fr;}
     .stat+.stat{border-left:none;padding-left:0;border-top:1px solid var(--line);}
     .foot-inner .motto{display:none;}
     .wrap,.nav-inner,.foot-inner{padding-left:22px;padding-right:22px;}
   }
   @media (max-width:560px){
-    .hero-facts{flex-direction:column;}
-    .hero-facts div+div{border-left:none;padding-left:0;border-top:1px solid var(--line);padding-top:10px;margin-top:10px;}
     .p-row{grid-template-columns:1fr;gap:6px;}
     .p-row .go{margin-top:8px;}
+    .h-byline{letter-spacing:.1em;}
     .cform .full{grid-column:auto;}
   }
 </style>
@@ -292,44 +267,32 @@
 
 <main id="top">
 
-  <!-- HERO -->
+  <!-- HERO: the work is the headline -->
   <header class="hero">
     <div class="wrap">
-      <h1 class="name reveal">
-        <span class="line">Ramiza Kamala</span>
-        <span class="line"><span class="dim">Tatsuru</span></span>
-      </h1>
-      <div class="hero-under">
-        <div>
-          <p class="hero-role reveal delay-1">I build <b>clean, functional</b> things for the web.</p>
-          <p class="hero-lead reveal delay-2">Final-year IT student at UMY who turns real needs into working sites and apps: a client company profile in <b>React</b>, a village cooperative inventory system in <b>Laravel</b>, and production code from an internship at <b>Kominfo</b>.</p>
-          <div class="cta-row reveal delay-3">
-            <a class="btn btn-solid" href="#projects">view projects ↓</a>
-            <a class="btn btn-ghost" href="https://github.com/ramizakamala" target="_blank" rel="noopener">github ↗</a>
-          </div>
-          <div class="hero-facts reveal delay-3">
-            <div>location<b>Yogyakarta, ID</b></div>
-            <div>education<b>TI · UMY, class of '22</b></div>
-            <div>status<b>open to freelance</b></div>
-          </div>
-        </div>
-        <div class="reveal delay-2">
-          <div class="fcard" aria-label="about file">
-            <div class="fcard-bar">
-              <span class="dots"><i></i><i></i><i></i></span>
-              <span class="fname">~ / about.md</span>
-            </div>
-            <div class="fcard-body">
-              <div class="fline"><span class="fk">name</span><span class="fv">Ramiza Kamala Tatsuru</span></div>
-              <div class="fline"><span class="fk">role</span><span class="fv">web developer · front &amp; back</span></div>
-              <div class="fline"><span class="fk">campus</span><span class="fv">UMY · Teknologi Informasi '22</span></div>
-              <div class="fline"><span class="fk">stack</span><span class="fv">react · laravel · php · mysql</span></div>
-              <div class="fline"><span class="fk">status</span><span class="fv ok">open for freelance &amp; internship</span></div>
-              <div class="fline"><span class="fk">now</span><span class="fv">building SIMPERDES (Laravel)<span class="cur">▍</span></span></div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <h1 class="vh">Ramiza Kamala Tatsuru - Web Developer Portfolio</h1>
+      <p class="h-byline reveal">ramiza kamala tatsuru · <b>web developer</b> · yogyakarta, id</p>
+      <nav class="h-index" aria-label="featured work">
+        <a class="h-row reveal" href="https://github.com/ramizakamala/company-profile-masjid" target="_blank" rel="noopener">
+          <span class="idx">[ 01 ]</span>
+          <span class="t">a mosque's company profile</span>
+          <span class="meta">client project · react · 2026</span>
+          <span class="go">↗</span>
+        </a>
+        <a class="h-row reveal" href="https://github.com/ramizakamala/kopdes-inventory" target="_blank" rel="noopener">
+          <span class="idx">[ 02 ]</span>
+          <span class="t">a village cooperative's inventory</span>
+          <span class="meta">real system · laravel · 2026</span>
+          <span class="go">↗</span>
+        </a>
+        <a class="h-row reveal" href="https://github.com/ramizakamala/kp_kominfo" target="_blank" rel="noopener">
+          <span class="idx">[ 03 ]</span>
+          <span class="t">production code at Kominfo</span>
+          <span class="meta">internship · php · 2026</span>
+          <span class="go">↗</span>
+        </a>
+      </nav>
+      <p class="h-note reveal">TI student at UMY · class of 2022 · currently building <b>SIMPERDES</b> <a href="#contact">open for freelance &amp; internship →</a></p>
     </div>
   </header>
 
