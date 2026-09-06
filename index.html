@@ -79,9 +79,9 @@
   h1.name{font-family:var(--font-head);font-weight:700;font-size:clamp(2.7rem,6.4vw,4.6rem);line-height:1.0;letter-spacing:-.03em;margin-bottom:20px;}
   .name.reveal{opacity:1;transform:none;transition:none;}
   .name .line{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em;}
-  .name .ch{display:inline-block;transform:translateY(118%);}
-  .name.in .ch{transform:none;transition:transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i)*26ms);}
-  .name.in .line:nth-child(2) .ch{transition-delay:calc(var(--i)*26ms + 340ms);}
+  .name .ch,.statement .ch{display:inline-block;transform:translateY(118%);}
+  .name.in .ch,.statement h2.in .ch{transform:none;transition:transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i)*26ms);}
+  .name .dim{color:var(--muted);}
   .hero-role{font-family:var(--font-head);font-weight:500;font-size:clamp(1.15rem,2vw,1.5rem);color:var(--muted);margin-bottom:22px;letter-spacing:-.01em;}
   .hero-role b{color:var(--accent);font-weight:600;}
   .hero-lead{color:var(--muted);max-width:46ch;font-size:1.02rem;}
@@ -110,11 +110,8 @@
   /* ---------- statement (line-mask) ---------- */
   .statement{padding:20px 0 100px;}
   .statement .line{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em;}
-  .statement .line-in{display:block;transform:translateY(108%);transition:transform .9s cubic-bezier(.19,1,.22,1);}
   .statement .reveal{opacity:1;transform:none;transition:none;}
   .statement h2{font-family:var(--font-head);font-weight:700;font-size:clamp(2.3rem,7.6vw,6rem);line-height:.99;letter-spacing:-.035em;}
-  .statement h2.in .line:nth-child(1) .line-in{transform:none;}
-  .statement h2.in .line:nth-child(2) .line-in{transition-delay:.12s;transform:none;}
   .statement h2 .dim{color:var(--muted);font-weight:600;}
   .statement h2 .p-dot{color:var(--accent);}
 
@@ -181,6 +178,11 @@
   .edu-item .when{font-family:var(--font-mono);font-size:.7rem;color:var(--faint);letter-spacing:.08em;}
   .edu-item h3{font-family:var(--font-head);font-size:1.25rem;font-weight:600;margin:6px 0 8px;}
   .edu-item p{color:var(--muted);font-size:.95rem;max-width:56ch;}
+  .tl{border-bottom:1px solid var(--line);}
+  .tl-row{display:grid;grid-template-columns:72px 1fr;gap:20px;padding:18px 4px;border-top:1px solid var(--line);align-items:baseline;}
+  .tl-year{font-family:var(--font-mono);font-size:.72rem;color:var(--accent);letter-spacing:.08em;}
+  .tl-row p{color:var(--muted);font-size:.95rem;max-width:54ch;}
+  .tl-row b{color:var(--ink);font-weight:600;}
   .now-list{list-style:none;}
   .now-list li{display:flex;gap:14px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line);font-size:.98rem;}
   .now-list li::before{content:"·";color:var(--accent);font-weight:700;}
@@ -211,6 +213,7 @@
   .foot-inner .top{font-family:var(--font-mono);font-size:.72rem;}
   .foot-inner .top a{color:var(--accent);border-bottom:1px solid transparent;}
   .foot-inner .top a:hover{border-color:var(--accent);}
+  .foot-inner .motto{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--faint);}
 
   /* ---------- responsive ---------- */
   @media (max-width:920px){
@@ -225,6 +228,7 @@
     .skill-row{grid-template-columns:1fr;gap:6px;}
     .course,.stats,.cform{grid-template-columns:1fr;}
     .stat+.stat{border-left:none;padding-left:0;border-top:1px solid var(--line);}
+    .foot-inner .motto{display:none;}
     .wrap,.nav-inner,.foot-inner{padding-left:22px;padding-right:22px;}
   }
   @media (max-width:560px){
@@ -246,7 +250,7 @@
 <div class="chrome" id="chrome">
   <div class="topbar" aria-hidden="true">
     <span><span class="slash">/</span>web-developer · yogyakarta, id</span>
-    <span class="year">/2026</span>
+    <span class="year">/2026 · <span id="clk">--:--</span> WIB</span>
   </div>
   <nav>
     <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-hidden="true">
@@ -278,7 +282,7 @@
         <div>
           <h1 class="name reveal">
             <span class="line">Ramiza Kamala</span>
-            <span class="line">Tatsuru</span>
+            <span class="line"><span class="dim">Tatsuru</span></span>
           </h1>
           <p class="hero-role reveal delay-1">I build <b>clean, functional</b> things for the web.</p>
           <p class="hero-lead reveal delay-2">Final-year IT student at UMY who turns real needs into working sites and apps: a client company profile in <b>React</b>, a village cooperative inventory system in <b>Laravel</b>, and production code from an internship at <b>Kominfo</b>.</p>
@@ -309,8 +313,8 @@
   <section class="statement" aria-label="motto">
     <div class="wrap">
       <h2 class="reveal">
-        <span class="line"><span class="line-in">clean code,</span></span>
-        <span class="line"><span class="line-in"><span class="dim">calm interfaces</span><span class="p-dot">.</span></span></span>
+        <span class="line">clean code,</span>
+        <span class="line"><span class="dim">calm interfaces</span><span class="p-dot">.</span></span>
       </h2>
     </div>
   </section>
@@ -417,10 +421,12 @@
       <div class="sec-idx reveal"><span class="mono">(education.)</span><span class="snum">[ N.04 ]</span></div>
       <h2 class="section-title reveal" style="margin-bottom:36px;">Where I'm learning</h2>
       <div class="edu-grid">
-        <div class="edu-item reveal">
-          <span class="when">2022 · now</span>
-          <h3>Universitas Muhammadiyah Yogyakarta</h3>
-          <p>Teknologi Informasi (Information Technology), class of 2022. Coursework across web development, databases, mobile apps and computer science fundamentals.</p>
+        <div>
+          <div class="tl">
+            <div class="tl-row reveal"><span class="tl-year">2022</span><p>started <b>Teknologi Informasi</b> at Universitas Muhammadiyah Yogyakarta. Web development, databases, mobile apps and CS fundamentals.</p></div>
+            <div class="tl-row reveal"><span class="tl-year">2024</span><p>coursework across <b>databases &amp; android</b>: pythonDB, Room Database, Quest — Python, MySQL, Kotlin, Firebase.</p></div>
+            <div class="tl-row reveal"><span class="tl-year">2026</span><p>first real-world work: <b>KP placement at Kominfo</b>, a <b>client company profile</b> in React, and <b>SIMPERDES</b>, a cooperative inventory system in Laravel.</p></div>
+          </div>
         </div>
         <div class="edu-item reveal">
           <span class="when">currently</span>
@@ -472,8 +478,9 @@
 
 <footer>
   <div class="foot-inner">
-    <span>© 2026 Ramiza Kamala Tatsuru</span>
-    <span class="top">designed &amp; built from scratch · <a href="#top">back to top ↑</a></span>
+    <span>© 2026 · ramiza kamala tatsuru, yogyakarta</span>
+    <span class="motto" aria-hidden="true">clean code, calm interfaces.</span>
+    <span class="top"><a href="#top">back to top ↑</a></span>
   </div>
 </footer>
 
@@ -512,9 +519,9 @@
         else if(child.nodeType === 1){ collect(child); }
       });
     })(root);
+    var idx = 0;
     textNodes.forEach(function(tn){
       var frag = document.createDocumentFragment();
-      var idx = 0;
       String(tn.textContent).split('').forEach(function(c){
         if(c === ' '){ frag.appendChild(document.createTextNode(' ')); }
         else{
@@ -549,9 +556,20 @@
   }
 
   function init(){
-    /* letter-split on hero name */
+    /* letter-split on hero name + statement */
     var name = document.querySelector('.name');
     if(name) splitChars(name);
+    document.querySelectorAll('.statement h2').forEach(function(h){ splitChars(h); });
+
+    /* live clock (yogyakarta, top bar) */
+    var clk = document.getElementById('clk');
+    if(clk){
+      function tick(){
+        clk.textContent = new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Jakarta',hour:'2-digit',minute:'2-digit'});
+      }
+      tick();
+      setInterval(tick, 10000);
+    }
 
     /* stagger reveal + scrollspy */
     var staggerIO = new IntersectionObserver(function(entries){
