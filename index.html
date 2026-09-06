@@ -65,6 +65,7 @@
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto;}
     .reveal{opacity:1;transform:none;transition:none;}
+    *{transition-delay:0s!important;}
   }
 
   /* ---------- nav ---------- */
@@ -84,6 +85,8 @@
   .nav-links{display:flex;gap:28px;align-items:center;}
   .nav-links a{font-size:.92rem;color:var(--muted);transition:color .18s;}
   .nav-links a:hover{color:var(--ink);}
+  .nav-links a.active{color:var(--accent);}
+  .mobile-menu a.active{color:var(--accent);}
   .nav-links .cta{
     color:var(--accent);font-weight:500;
     border:1px solid var(--line-strong);
@@ -544,11 +547,34 @@
 </footer>
 
 <script>
-  // reveal on scroll
-  const io = new IntersectionObserver((entries)=>{
-    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
-  },{threshold:.08,rootMargin:'0px 0px -6% 0px'});
-  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  // stagger reveal: when a section enters viewport, its elements appear in order
+  const staggerIO = new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{
+      if(!en.isIntersecting) return;
+      const els = en.target.querySelectorAll('.reveal');
+      els.forEach((el,i)=>{
+        el.style.transitionDelay = Math.min(i,7) * 0.07 + 's';
+        el.classList.add('in');
+      });
+      staggerIO.unobserve(en.target);
+    });
+  },{threshold:.05,rootMargin:'0px 0px -3% 0px'});
+  document.querySelectorAll('header.hero, section[id]').forEach(el=>staggerIO.observe(el));
+
+  // scrollspy: highlight nav link of the section currently in view
+  const spyMap = {about:'about',skills:'skills',projects:'projects',education:'projects',contact:'contact'};
+  const navEls = document.querySelectorAll('.nav-links a, .mobile-menu a');
+  function setActive(name){
+    navEls.forEach(a=>a.classList.toggle('active', a.getAttribute('href') === '#'+name));
+  }
+  const spyIO = new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{ if(en.isIntersecting) setActive(spyMap[en.target.id]); });
+  },{rootMargin:'-38% 0px -55% 0px'});
+  Object.keys(spyMap).forEach(id=>{
+    const el = document.getElementById(id);
+    if(el) spyIO.observe(el);
+  });
+
   // close mobile menu on link tap
   document.querySelectorAll('.mobile-menu a').forEach(a=>{
     a.addEventListener('click',()=>{ document.getElementById('menu-toggle').checked=false; });
