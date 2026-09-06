@@ -107,6 +107,19 @@
   .browser-url{flex:1;background:#f1efe9;border:1px solid var(--line);border-radius:6px;padding:3px 12px;font-family:var(--font-mono);font-size:.68rem;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;}
   .browser img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top center;}
 
+  /* about.md file card */
+  .fcard{background:var(--paper);border:1px solid var(--line-strong);border-radius:var(--radius);overflow:hidden;box-shadow:0 1px 2px rgba(26,28,32,.05),0 30px 60px -35px rgba(26,28,32,.3);}
+  .fcard-bar{display:flex;align-items:center;gap:12px;padding:11px 16px;border-bottom:1px solid var(--line);background:#fbfaf7;}
+  .fcard-bar .fname{font-family:var(--font-mono);font-size:.68rem;color:var(--faint);letter-spacing:.04em;}
+  .fcard-body{padding:22px 24px 24px;font-family:var(--font-mono);font-size:.8rem;line-height:1.9;}
+  .fline{display:grid;grid-template-columns:74px 1fr;gap:14px;border-bottom:1px dashed var(--line);}
+  .fline:last-child{border-bottom:none;}
+  .fk{color:var(--faint);letter-spacing:.02em;}
+  .fv{color:var(--ink);}
+  .fv.ok{color:var(--accent);font-weight:500;}
+  .cur{display:inline-block;width:.55em;height:1.05em;background:var(--accent);margin-left:6px;vertical-align:text-bottom;animation:blink 1.1s steps(2) infinite;}
+  @keyframes blink{50%{opacity:0;}}
+
   /* ---------- statement (line-mask) ---------- */
   .statement{padding:20px 0 100px;}
   .statement .line{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em;}
@@ -297,12 +310,19 @@
           </div>
         </div>
         <div class="reveal delay-2">
-          <div class="browser" aria-hidden="true">
-            <div class="browser-bar">
-              <div class="dots"><i></i><i></i><i></i></div>
-              <div class="browser-url">github.com/ramizakamala/company-profile-masjid</div>
+          <div class="fcard" aria-label="about file">
+            <div class="fcard-bar">
+              <span class="dots"><i></i><i></i><i></i></span>
+              <span class="fname">~ / about.md</span>
             </div>
-            <img src="shots/masjid.jpg" alt="Al-Manshur Islamic Center company profile website">
+            <div class="fcard-body">
+              <div class="fline"><span class="fk">name</span><span class="fv">Ramiza Kamala Tatsuru</span></div>
+              <div class="fline"><span class="fk">role</span><span class="fv">web developer · front &amp; back</span></div>
+              <div class="fline"><span class="fk">campus</span><span class="fv">UMY · Teknologi Informasi '22</span></div>
+              <div class="fline"><span class="fk">stack</span><span class="fv">react · laravel · php · mysql</span></div>
+              <div class="fline"><span class="fk">status</span><span class="fv ok">open for freelance &amp; internship</span></div>
+              <div class="fline"><span class="fk">now</span><span class="fv">building SIMPERDES (Laravel)<span class="cur">▍</span></span></div>
+            </div>
           </div>
         </div>
       </div>
@@ -372,7 +392,7 @@
           <div>
             <p class="p-meta"><b>[ N.001 ]</b> · client project · 2026</p>
             <h3 class="p-title scramble" aria-label="Al-Manshur Islamic Center">Al-Manshur Islamic Center</h3>
-            <p class="p-desc">Company profile for a mosque, built from the client's PRD as freelance work. A React + Vite multi-page site covering programs, events, articles, gallery, donation and contact.</p>
+            <p class="p-desc">The client handed me a PRD for their mosque's company profile and needed it shipped. I built the full multi-page site in React + Vite: programs, events, articles, gallery, donation and contact, with content structured so they can swap mock data for real updates.</p>
             <p class="p-tags">react · vite · responsive</p>
             <a class="p-link" href="https://github.com/ramizakamala/company-profile-masjid" target="_blank" rel="noopener">view on github <span class="arr">↗</span></a>
           </div>
@@ -384,7 +404,7 @@
           <div>
             <p class="p-meta"><b>[ N.002 ]</b> · real system · 2026</p>
             <h3 class="p-title scramble" aria-label="SIMPERDES">SIMPERDES</h3>
-            <p class="p-desc">Inventory management for a village cooperative in Laravel: products, stock, sales and reports, with role-based dashboards for admin, officers and management.</p>
+            <p class="p-desc">A village cooperative kept stock, sales and reports scattered across paper and spreadsheets. I built one Laravel system to replace it: product and stock management, transactions, and role-based dashboards so admin, officers and management each see only what they need.</p>
             <p class="p-tags">laravel · sqlite · role-based</p>
             <a class="p-link" href="https://github.com/ramizakamala/kopdes-inventory" target="_blank" rel="noopener">view on github <span class="arr">↗</span></a>
           </div>
@@ -398,7 +418,7 @@
         <span class="idx">[ N.003 ]</span>
         <div>
           <h3 class="scramble" aria-label="kp_kominfo">kp_kominfo</h3>
-          <p class="sub">Internal web system maintained during my Kerja Praktik placement at Kominfo: PHP backed by MySQL, built and used in a real working environment. · 2026</p>
+          <p class="sub">Real production work: an internal web system I built and maintained during my Kerja Praktik placement at Kominfo. PHP backed by MySQL, used by real staff in a real working environment. · 2026</p>
         </div>
         <span class="go">view <span class="arr">→</span></span>
       </a>
