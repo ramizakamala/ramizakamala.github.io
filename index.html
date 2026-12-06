@@ -3,14 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ramiza Kamala Tatsuru — Web Developer</title>
+<title>Ramiza Kamala Tatsuru · Web Developer</title>
 <meta name="description" content="Portfolio of Ramiza Kamala Tatsuru, web developer based in Yogyakarta, Indonesia.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ramiza Kamala Tatsuru · Web Developer">
+<meta property="og:description" content="Websites and systems for real places. React, Laravel, PHP. Yogyakarta, Indonesia.">
+<meta property="og:url" content="https://ramizakamala.github.io/">
+<meta name="theme-color" content="#f7f6f1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#f7f6f1; --paper:#ffffff; --ink:#1a1c20; --muted:#5c626c; --faint:#8b909a;
+    --bg:#f7f6f1; --paper:#ffffff; --ink:#1a1c20; --muted:#5c626c; --faint:#676d76;
     --line:#e7e5dd; --line-strong:#d5d2c8;
     --accent:#0f766e; --accent-deep:#0a5750; --accent-soft:#e7f1ef;
     --radius:12px; --radius-sm:8px; --maxw:1120px;
@@ -21,6 +26,7 @@
   body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
   ::selection{background:var(--accent);color:#fff;}
   a{color:inherit;text-decoration:none;}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
   img{max-width:100%;display:block;}
   .wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px;}
   section{padding:92px 0;position:relative;}
@@ -67,13 +73,12 @@
   .mobile-menu a.active{color:var(--accent);}
   .nav-links .cta{color:var(--accent);font-weight:500;border:1px solid var(--line-strong);padding:7px 15px;border-radius:var(--radius-sm);transition:border-color .18s,background .18s,color .18s;}
   .nav-links .cta:hover{color:#fff;background:var(--accent);border-color:var(--accent);}
-  .burger{display:none;background:none;border:none;cursor:pointer;padding:8px;flex-direction:column;gap:5px;}
+  .burger{display:none;background:none;border:none;cursor:pointer;padding:0;width:44px;height:44px;align-items:center;justify-content:center;flex-direction:column;gap:5px;border-radius:var(--radius-sm);}
   .burger span{display:block;width:22px;height:2px;background:var(--ink);}
-  .menu-toggle{position:absolute;opacity:0;width:0;height:0;pointer-events:none;}
   .mobile-menu{display:none;flex-direction:column;border-top:1px solid var(--line);background:var(--bg);padding:10px 32px 18px;}
   .mobile-menu a{padding:11px 0;font-size:1rem;border-bottom:1px solid var(--line);}
   .mobile-menu a:last-child{border-bottom:none;}
-  #menu-toggle:checked ~ .mobile-menu{display:flex;}
+  .mobile-menu.open{display:flex;}
 
   /* ---------- hero: frame (story) + panel (evidence) ---------- */
   .hero{padding-top:158px;padding-bottom:44px;}
@@ -205,7 +210,11 @@
   .cform .full{grid-column:1/-1;}
   .cform label{display:block;font-family:var(--font-mono);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:7px;}
   .cform input,.cform textarea{width:100%;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--bg);padding:12px 14px;font:inherit;font-size:.95rem;color:var(--ink);transition:border-color .18s;}
-  .cform input:focus,.cform textarea:focus{outline:none;border-color:var(--accent);}
+  .cform input:focus,.cform textarea:focus{border-color:var(--accent);outline:2px solid var(--accent-soft);outline-offset:1px;}
+  .cform ::placeholder{color:var(--muted);opacity:1;}
+  .fmsg{font-family:var(--font-body);font-size:.86rem;line-height:1.5;color:var(--muted);min-height:1.3em;}
+  .fmsg.err{color:#a3341f;}
+  .fmsg.ok{color:var(--accent-deep);}
   .cform textarea{resize:vertical;min-height:110px;}
   .cform button{justify-self:start;border:none;cursor:pointer;font-size:.95rem;font-weight:500;padding:12px 22px;border-radius:var(--radius-sm);background:var(--accent);color:#fff;transition:background .18s,transform .18s;display:inline-flex;gap:8px;align-items:center;}
   .cform button:hover{background:var(--accent-deep);transform:translateY(-1px);}
@@ -239,6 +248,13 @@
     .h-byline{letter-spacing:.1em;}
     .cform .full{grid-column:auto;}
   }
+
+  @media print{
+    .reveal,.statement .ch{opacity:1!important;transform:none!important;transition:none!important;}
+    #loader,.chrome{display:none!important;}
+    body{background:#fff;color:#000;}
+    section{padding:28px 0;}
+  }
 </style>
 </head>
 <body>
@@ -254,7 +270,6 @@
     <span class="year">/2026 · <span id="clk">--:--</span> WIB</span>
   </div>
   <nav>
-    <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-hidden="true">
     <div class="nav-inner">
       <a class="logo" href="#top">ramiza<span class="dot">.</span></a>
       <div class="nav-links">
@@ -263,9 +278,9 @@
         <a href="#projects">projects</a>
         <a class="cta" href="#contact">contact</a>
       </div>
-      <label for="menu-toggle" class="burger" aria-label="menu" tabindex="0"><span></span><span></span><span></span></label>
+      <button type="button" class="burger" id="menuBtn" aria-label="menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
     </div>
-    <div class="mobile-menu">
+    <div class="mobile-menu" id="mobileMenu">
       <a href="#about">about</a>
       <a href="#skills">stack</a>
       <a href="#projects">projects</a>
@@ -279,14 +294,13 @@
   <!-- HERO: story (frame) + work (evidence) -->
   <header class="hero">
     <div class="wrap">
-      <h1 class="vh">Ramiza Kamala Tatsuru - Web Developer Portfolio</h1>
       <p class="h-byline reveal">ramiza kamala tatsuru · <b>web developer</b> · yogyakarta, id</p>
       <div class="hero-grid">
         <div>
-          <p class="h-head reveal">Websites &amp; systems for <em>real places</em>.</p>
+          <h1 class="h-head reveal">Websites &amp; systems for <em>real places</em>.</h1>
           <p class="h-sub reveal">A mosque's company profile, a village cooperative's inventory system, and an office's internal tool. I'm Ramiza, an IT student at UMY who ships real work instead of tutorials. Lately building with <b>React</b> and <b>Laravel</b>.</p>
           <div class="h-cta reveal">
-            <a class="btn btn-solid" href="#contact">open for freelance &amp; internship →</a>
+            <a class="btn btn-solid" href="#contact">open for freelance &amp; internship</a>
             <a class="btn btn-ghost" href="https://github.com/ramizakamala" target="_blank" rel="noopener">github ↗</a>
           </div>
         </div>
@@ -335,7 +349,7 @@
           </div>
           <div class="stats reveal">
             <div class="stat"><span class="num"><em id="ct0">0</em>+</span><span class="lbl">public repositories on github</span></div>
-            <div class="stat"><span class="num"><em id="ct1">0</em>+</span><span class="lbl">programming languages</span></div>
+            <div class="stat"><span class="num"><em id="ct1">0</em>+</span><span class="lbl">stacks &amp; tools in shipped work</span></div>
             <div class="stat"><span class="num"><em id="ct2">0</em></span><span class="lbl">real-world projects shipped</span></div>
           </div>
         </div>
@@ -424,7 +438,7 @@
         <div>
           <div class="tl">
             <div class="tl-row reveal"><span class="tl-year">2022</span><p>started <b>Teknologi Informasi</b> at Universitas Muhammadiyah Yogyakarta. Web development, databases, mobile apps and CS fundamentals.</p></div>
-            <div class="tl-row reveal"><span class="tl-year">2024</span><p>coursework across <b>databases &amp; android</b>: pythonDB, Room Database, Quest — Python, MySQL, Kotlin, Firebase.</p></div>
+            <div class="tl-row reveal"><span class="tl-year">2024</span><p>coursework across <b>databases &amp; android</b>: pythonDB, Room Database, Quest, Python, MySQL, Kotlin, Firebase.</p></div>
             <div class="tl-row reveal"><span class="tl-year">2026</span><p>first real-world work: <b>KP placement at Kominfo</b>, a <b>client company profile</b> in React, and <b>SIMPERDES</b>, a cooperative inventory system in Laravel.</p></div>
           </div>
         </div>
@@ -468,7 +482,8 @@
             <label for="cfm">message</label>
             <textarea id="cfm" name="message" required placeholder="tell me about your project or opening..."></textarea>
           </div>
-          <button type="submit">send message <span aria-hidden="true">→</span></button>
+          <button type="submit">send message</button>
+          <p class="fmsg full" id="fmsg" role="status" aria-live="polite"></p>
         </form>
       </div>
     </div>
@@ -489,24 +504,33 @@
   document.documentElement.classList.add('js');
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---- intro loader ---- */
+  /* ---- intro loader: progress mengikuti font + load sungguhan ---- */
   var loader = document.getElementById('loader');
   var ldCount = document.getElementById('ldCount');
+  var booted = false;
   function boot(){
+    if(booted) return;
+    booted = true;
+    sessionStorage.setItem('rk-loaded','1');
+    ldCount.textContent = '100';
     loader.classList.add('done');
-    setTimeout(function(){ if(loader.parentNode) loader.parentNode.removeChild(loader); }, 700);
+    setTimeout(function(){ if(loader.parentNode) loader.parentNode.removeChild(loader); }, 600);
     init();
   }
   if(reduced || sessionStorage.getItem('rk-loaded')){
     boot();
   } else {
-    var p = 0;
-    var t = setInterval(function(){
-      p += Math.random()*16 + 4;
-      if(p >= 100){ p = 100; clearInterval(t); sessionStorage.setItem('rk-loaded','1'); setTimeout(boot, 350); }
-      ldCount.textContent = String(Math.floor(p)).padStart(2,'0');
-    }, 55);
-    loader.addEventListener('click', function(){ clearInterval(t); ldCount.textContent='100'; sessionStorage.setItem('rk-loaded','1'); boot(); });
+    var units = 2, hits = 0;
+    ldCount.textContent = '00';
+    function mark(){
+      hits = Math.min(units, hits + 1);
+      ldCount.textContent = String(Math.round(hits / units * 100)).padStart(2,'0');
+      if(hits >= units) setTimeout(boot, 180);
+    }
+    document.fonts.ready.then(mark);
+    if(document.readyState === 'complete'){ mark(); } else { window.addEventListener('load', mark); }
+    setTimeout(mark, 2500);
+    loader.addEventListener('click', boot);
   }
 
   /* ---- helpers ---- */
@@ -616,7 +640,6 @@
         });
       },{threshold:.4});
       so.observe(el);
-      el.addEventListener('mouseenter', function(){ scrambleRun(el); });
     });
 
     /* stats counter */
@@ -654,9 +677,18 @@
     },{passive:true});
 
     /* mobile menu */
-    document.querySelectorAll('.mobile-menu a').forEach(function(a){
-      a.addEventListener('click', function(){ document.getElementById('menu-toggle').checked = false; });
+    var menuBtn = document.getElementById('menuBtn');
+    var mobileMenu = document.getElementById('mobileMenu');
+    function closeMenu(){
+      mobileMenu.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded','false');
+    }
+    menuBtn.addEventListener('click', function(){
+      var open = mobileMenu.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
+    mobileMenu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', closeMenu); });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeMenu(); });
 
     /* contact form -> mailto */
     var cf = document.getElementById('cf');
@@ -664,10 +696,22 @@
       cf.addEventListener('submit', function(e){
         e.preventDefault();
         var n = document.getElementById('cfn').value.trim();
+        var em = document.getElementById('cfe').value.trim();
         var m = document.getElementById('cfm').value.trim();
-        if(!n || !m) return;
+        var msg = document.getElementById('fmsg');
+        var missing = [];
+        if(!n) missing.push('your name');
+        if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) missing.push('a valid email');
+        if(!m) missing.push('a message');
+        if(missing.length){
+          msg.className = 'fmsg full err';
+          msg.textContent = 'Please add ' + missing.join(', ') + '.';
+          return;
+        }
+        msg.className = 'fmsg full ok';
+        msg.textContent = 'Opening your mail app. If nothing opens, write to mizarakamala@gmail.com.';
         var subject = encodeURIComponent('Project inquiry from ' + n);
-        var body = encodeURIComponent(m);
+        var body = encodeURIComponent(m + '\n\nFrom: ' + n + ' <' + em + '>');
         window.location.href = 'mailto:mizarakamala@gmail.com?subject=' + subject + '&body=' + body;
       });
     }
