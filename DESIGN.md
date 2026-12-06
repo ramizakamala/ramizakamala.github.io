@@ -86,8 +86,24 @@ Rejected, with reasons:
 - FAQ accordion: a portfolio FAQ means inventing questions nobody asked (R-38).
 - Its 16-20px card radius: the page's 12/8 system is tighter and matches the printed feel.
 
-Result on the dials: RHYTHM still 3 (sections vary: split hero, statement, photo about, dark list,
-long-form cases, timeline, two-column contact).
+Result on the dials: ENERGY 3 / RHYTHM 3 / MOTION 2 (raised from ENERGY 2 after the first pass
+read too close to the old page and too far from the reference).
+
+### Revision: closer to the reference (second pass)
+
+The first pass only borrowed structure and the owner read it as "still far from the reference".
+Second pass takes the reference's actual weight:
+
+- The hero and the whole top chrome are ink (#1a1c20): topbar, nav, hero as one dark block, the
+  way the reference opens dark. The page body stays warm paper, so it reads as a dark cover and
+  a printed interior, not a dark-mode site.
+- Headline scale up (clamp 2.35rem to 3.4rem, was 3.7rem max but wrapped to three ragged lines);
+  a desktop-only break keeps it on two clean lines.
+- Section headers for stack, projects, education and contact are centred with the eyebrow and
+  index tag above them, matching the reference's centred header block. About stays left because
+  it is a split layout with the portrait.
+- Section padding 92 to 112px, so sections breathe the way the reference's do.
+- Still not taken: the lime accent, the pricing table, the sign-up stack, the accordion.
 
 ## Honesty rules for this page
 

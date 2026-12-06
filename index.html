@@ -37,13 +37,16 @@
   :focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
   img{max-width:100%;display:block;}
   .wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px;}
-  section{padding:92px 0;position:relative;}
+  section{padding:112px 0;position:relative;}
   section[id],header[id]{scroll-margin-top:104px;}
   .mono{font-family:var(--font-mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:500;}
   .sec-idx{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;}
   .sec-idx .mono{color:var(--muted);}
   .sec-idx .snum{font-family:var(--font-mono);font-size:.75rem;color:var(--faint);letter-spacing:.08em;}
-  .section-title{font-family:var(--font-head);font-weight:700;font-size:clamp(1.9rem,4vw,2.8rem);letter-spacing:-.02em;line-height:1.05;margin-top:10px;}
+  .section-title{font-family:var(--font-head);font-weight:700;font-size:clamp(2.05rem,4.4vw,3.2rem);letter-spacing:-.025em;line-height:1.05;margin-top:10px;}
+  .sec-center .sec-idx{justify-content:center;gap:14px;}
+  .sec-center .section-title,.sec-center .sec-sub{text-align:center;}
+  .sec-center .sec-sub{margin-left:auto;margin-right:auto;}
   .sec-sub{color:var(--muted);margin-top:14px;max-width:54ch;font-size:1rem;}
   /* ---------- dark band: paper / ink / paper rhythm ---------- */
   .band-ink{background:var(--ink);color:#f2f1ec;}
@@ -86,50 +89,52 @@
   .chrome.hide{transform:translateY(-100%);}
   .topbar{background:var(--ink);color:rgba(255,255,255,.78);font-family:var(--font-mono);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;height:30px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;}
   .topbar .slash,.topbar .year{color:#5eead4;}
-  nav{position:relative;background:rgba(247,246,241,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);}
+  nav{position:relative;background:rgba(26,28,32,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.1);}
   .nav-inner{max-width:var(--maxw);margin:0 auto;padding:0 32px;height:62px;display:flex;align-items:center;justify-content:space-between;}
-  .logo{font-family:var(--font-mono);font-weight:700;font-size:1.02rem;letter-spacing:-.02em;}
-  .logo .dot{color:var(--accent);}
+  .logo{font-family:var(--font-mono);font-weight:700;font-size:1.02rem;letter-spacing:-.02em;color:#f7f6f1;}
+  .logo .dot{color:#5eead4;}
   .nav-links{display:flex;gap:28px;align-items:center;}
-  .nav-links a{font-size:.92rem;color:var(--muted);transition:color .18s;}
-  .nav-links a:hover{color:var(--ink);}
-  .nav-links a.active{color:var(--accent);}
-  .mobile-menu a.active{color:var(--accent);}
-  .nav-links .cta{color:var(--accent);font-weight:500;border:1px solid var(--line-strong);padding:7px 15px;border-radius:var(--radius-sm);transition:border-color .18s,background .18s,color .18s;}
-  .nav-links .cta:hover{color:#fff;background:var(--accent);border-color:var(--accent);}
+  .nav-links a{font-size:.92rem;color:#a9aeb6;transition:color .18s;}
+  .nav-links a:hover{color:#f7f6f1;}
+  .nav-links a.active{color:#5eead4;}
+  .mobile-menu a.active{color:#5eead4;}
+  .nav-links .cta{color:#5eead4;font-weight:500;border:1px solid rgba(255,255,255,.24);padding:7px 15px;border-radius:var(--radius-sm);transition:border-color .18s,background .18s,color .18s;}
+  .nav-links .cta:hover{color:#1a1c20;background:#5eead4;border-color:#5eead4;}
   .burger{display:none;background:none;border:none;cursor:pointer;padding:0;width:44px;height:44px;align-items:center;justify-content:center;flex-direction:column;gap:5px;border-radius:var(--radius-sm);}
-  .burger span{display:block;width:22px;height:2px;background:var(--ink);}
-  .mobile-menu{display:none;flex-direction:column;border-top:1px solid var(--line);background:var(--bg);padding:10px 32px 18px;}
-  .mobile-menu a{padding:11px 0;font-size:1rem;border-bottom:1px solid var(--line);}
+  .burger span{display:block;width:22px;height:2px;background:#f7f6f1;}
+  .mobile-menu{display:none;flex-direction:column;border-top:1px solid rgba(255,255,255,.1);background:var(--ink);padding:10px 32px 18px;}
+  .mobile-menu a{padding:11px 0;font-size:1rem;color:#f7f6f1;border-bottom:1px solid rgba(255,255,255,.12);}
   .mobile-menu a:last-child{border-bottom:none;}
   .mobile-menu.open{display:flex;}
 
   /* ---------- hero: frame (story) + panel (evidence) ---------- */
-  .hero{padding-top:158px;padding-bottom:44px;}
-  .h-byline{font-family:var(--font-mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:44px;}
-  .h-byline b{color:var(--ink);font-weight:500;}
-  .hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:64px;align-items:center;}
-  .h-head{font-family:var(--font-head);font-weight:700;font-size:clamp(2.3rem,4.8vw,3.7rem);letter-spacing:-.028em;line-height:1.02;color:var(--ink);}
-  .h-head em{font-style:normal;color:var(--accent);}
-  .h-sub{margin-top:22px;color:var(--muted);font-size:1.03rem;max-width:52ch;}
-  .h-sub b{color:var(--ink);font-weight:600;}
+  .hero{padding-top:168px;padding-bottom:104px;background:var(--ink);color:#f2f1ec;}
+  .h-byline{font-family:var(--font-mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:#a9aeb6;margin-bottom:44px;}
+  .h-byline b{color:#f7f6f1;font-weight:500;}
+  .hero-grid{display:grid;grid-template-columns:1.24fr .76fr;gap:56px;align-items:center;}
+  .h-head{font-family:var(--font-head);font-weight:700;font-size:clamp(2.35rem,4.4vw,3.4rem);letter-spacing:-.03em;line-height:1.04;color:#f7f6f1;}
+  .h-head .br-d{display:none;}
+  @media (min-width:921px){ .h-head .br-d{display:inline;} }
+  .h-head em{font-style:normal;color:#5eead4;}
+  .h-sub{margin-top:24px;color:#a9aeb6;font-size:1.05rem;max-width:52ch;}
+  .h-sub b{color:#f7f6f1;font-weight:600;}
   .h-cta{display:flex;gap:14px;align-items:center;margin-top:30px;flex-wrap:wrap;}
   .btn{font-size:.95rem;font-weight:500;padding:12px 22px;border-radius:var(--radius-sm);border:1px solid transparent;transition:background .18s,color .18s,transform .18s;display:inline-flex;align-items:center;gap:8px;}
   .btn:hover{transform:translateY(-1px);}
   .btn:active{transform:translateY(1px) scale(.99);}
   .btn-solid{background:var(--accent);color:#fff;}
   .btn-solid:hover{background:var(--accent-deep);}
-  .btn-ghost{background:var(--paper);border-color:var(--line-strong);color:var(--ink);}
-  .btn-ghost:hover{border-color:var(--ink);}
-  .h-panel{border:1px solid var(--line-strong);border-radius:var(--radius);overflow:hidden;background:var(--paper);box-shadow:0 1px 2px rgba(26,28,32,.04),0 26px 50px -34px rgba(26,28,32,.3);}
-  .h-panel .ph{font-family:var(--font-mono);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);padding:11px 18px;border-bottom:1px solid var(--line);background:#fbfaf7;}
-  .h-w{display:grid;grid-template-columns:1fr auto;gap:8px 18px;padding:17px 18px;border-top:1px solid var(--line);align-items:baseline;transition:background .18s;}
+  .btn-ghost{background:transparent;border-color:rgba(255,255,255,.26);color:#f7f6f1;}
+  .btn-ghost:hover{border-color:#f7f6f1;}
+  .h-panel{border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);overflow:hidden;background:#212429;box-shadow:0 26px 50px -34px rgba(0,0,0,.7);}
+  .h-panel .ph{font-family:var(--font-mono);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:#a9aeb6;padding:11px 18px;border-bottom:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);}
+  .h-w{display:grid;grid-template-columns:1fr auto;gap:8px 18px;padding:17px 18px;border-top:1px solid rgba(255,255,255,.1);align-items:baseline;transition:background .18s;}
   .h-w:first-of-type{border-top:none;}
-  .h-w:hover{background:#f5f4ee;}
-  .h-w .wn{font-family:var(--font-head);font-weight:600;font-size:1.08rem;letter-spacing:-.01em;color:var(--ink);transition:color .18s;}
-  .h-w:hover .wn{color:var(--accent);}
-  .h-w .wk{grid-column:1;font-size:.8rem;color:var(--muted);}
-  .h-w .go{grid-column:2;grid-row:1/3;align-self:center;color:var(--accent);font-size:1.05rem;opacity:.5;transition:opacity .18s,transform .18s;}
+  .h-w:hover{background:rgba(255,255,255,.06);}
+  .h-w .wn{font-family:var(--font-head);font-weight:600;font-size:1.08rem;letter-spacing:-.01em;color:#f7f6f1;transition:color .18s;}
+  .h-w:hover .wn{color:#5eead4;}
+  .h-w .wk{grid-column:1;font-size:.8rem;color:#a9aeb6;}
+  .h-w .go{grid-column:2;grid-row:1/3;align-self:center;color:#5eead4;font-size:1.05rem;opacity:.6;transition:opacity .18s,transform .18s;}
   .h-w:hover .go{opacity:1;transform:translate(2px,-2px);}
   .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
   .skip{position:absolute;left:-9999px;top:0;z-index:1000;font-family:var(--font-mono);font-size:.8rem;letter-spacing:.06em;background:var(--ink);color:#fff;padding:10px 16px;border-radius:0 0 var(--radius-sm) 0;}
@@ -229,6 +234,9 @@
   /* ---------- contact ---------- */
   .contact h2{font-family:var(--font-head);font-weight:700;font-size:clamp(2rem,5vw,3.4rem);letter-spacing:-.03em;line-height:1.03;max-width:20ch;margin:16px 0 10px;}
   .contact .sub{color:var(--muted);max-width:52ch;}
+  .contact.sec-center .sec-idx{justify-content:center;}
+  .contact.sec-center h2{text-align:center;margin-left:auto;margin-right:auto;}
+  .contact.sec-center .sub{text-align:center;margin-left:auto;margin-right:auto;}
   .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:44px;align-items:start;}
   .contact-list{border-top:1px solid var(--line-strong);}
   .contact-list a{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:22px 6px;border-bottom:1px solid var(--line);font-size:clamp(1rem,2vw,1.3rem);font-weight:500;transition:padding .2s,color .18s;}
@@ -266,8 +274,8 @@
     .burger{display:flex;}
     .topbar{padding:0 22px;font-size:.75rem;letter-spacing:.06em;}
     .topbar .year{display:none;}
-    section{padding:64px 0;}
-    .hero{padding-top:158px;}
+    section{padding:76px 0;}
+    .hero{padding-top:158px;padding-bottom:64px;}
     .statement{padding:10px 0 64px;}
     .about-grid,.edu-grid,.contact-grid,.hero-grid{grid-template-columns:1fr;gap:36px;}
     .skill-row{grid-template-columns:1fr;gap:4px;}
@@ -335,7 +343,7 @@
       <p class="h-byline reveal">ramiza kamala tatsuru · <b>web developer</b> · yogyakarta, id</p>
       <div class="hero-grid">
         <div>
-          <h1 class="h-head reveal">Websites &amp; systems for <em>real places</em>.</h1>
+          <h1 class="h-head reveal">Websites &amp; systems<br class="br-d"> for <em>real places</em>.</h1>
           <p class="h-sub reveal">A mosque's company profile, a village cooperative's inventory system, and an office's internal tool. I'm Ramiza, an IT student at UMY who ships real work instead of tutorials. Lately building with <b>React</b> and <b>Laravel</b>.</p>
           <div class="h-cta reveal">
             <a class="btn btn-solid" href="#contact">open for freelance &amp; internship</a>
@@ -399,7 +407,7 @@
   </section>
 
   <!-- SKILLS -->
-  <section id="skills" class="band-ink">
+  <section id="skills" class="band-ink sec-center">
     <div class="wrap">
       <div class="sec-idx reveal"><span class="mono">(stack.)</span><span class="snum">[ N.02 ]</span></div>
       <h2 class="section-title reveal">Stack, with receipts</h2>
@@ -415,7 +423,7 @@
   </section>
 
   <!-- PROJECTS -->
-  <section id="projects">
+  <section id="projects" class="sec-center">
     <div class="wrap">
       <div class="sec-idx reveal"><span class="mono">(projects.)</span><span class="snum">[ N.03 ]</span></div>
       <h2 class="section-title reveal">Selected work</h2>
@@ -469,7 +477,7 @@
   </section>
 
   <!-- EDUCATION -->
-  <section id="education" style="background:var(--paper);">
+  <section id="education" class="sec-center" style="background:var(--paper);">
     <div class="wrap">
       <div class="sec-idx reveal"><span class="mono">(education.)</span><span class="snum">[ N.04 ]</span></div>
       <h2 class="section-title reveal" style="margin-bottom:36px;">Where I'm learning</h2>
@@ -495,7 +503,7 @@
   </section>
 
   <!-- CONTACT -->
-  <section id="contact" class="contact">
+  <section id="contact" class="contact sec-center">
     <div class="wrap">
       <div class="sec-idx reveal"><span class="mono">(contact.)</span><span class="snum">[ N.05 ]</span></div>
       <h2 class="reveal">Have a project in mind?</h2>
