@@ -41,6 +41,32 @@ must earn a new composition, not reuse the previous one.
 - Loader counts real progress (fonts + page load), never a fake timer. It exists to cover webfont swap.
 - Everything above stops under `prefers-reduced-motion: reduce`.
 
+## Checked against two design skills (and what was not taken)
+
+Ran `ui-ux-pro-max` design-system search for this page. It returned, in order of fit:
+Brutalism (mono + #2563EB accent, Caveat/Quicksand pairing), then Swiss Modernism 2.0
+(#1E3A5F + #B45309, Newsreader/Roboto). Neither was adopted: the page already has a
+working identity (warm paper, single teal accent, mono index labels), and swapping the
+palette for a generator default would break R-31 (every decision needs a reason) and R-37
+(identity belongs to the owner, a filter only applies on top). What was adopted from that
+skill is its priority checklist, not its palette:
+
+- Text floor 12px: every micro label was 10.2-11.5px, now 12px minimum.
+- Performance: photographs converted to WebP and halved (441KB -> 223KB total), explicit
+  `width`/`height` on every image so nothing shifts while loading, `loading="lazy"`.
+- Touch and interaction: 44px targets, focus visible everywhere, errors shown at the field.
+- 375 / 768 / 1024 / 1440 all render without horizontal scroll.
+
+From `design-taste-frontend` (tasteskill 2.5.1) the house rules that apply to a static
+portfolio page:
+
+- No caption under any image: the portrait caption was removed (it repeated the byline).
+- Hover layer: linked rows lift, photographs zoom 1.02-1.03 inside their frame, buttons
+  step on hover and press on click, link underlines draw in. No tilt, no carousel.
+- One type moment per page: the statement line stays the only oversized type.
+- Its checker (`gate.mjs`, `copy-lint.mjs`) is not installed here, so its rules were
+  applied by hand and verified with headless Chrome instead.
+
 ## Honesty rules for this page
 
 - Every number is checkable: repo count from the GitHub API, project count from the entries above.
