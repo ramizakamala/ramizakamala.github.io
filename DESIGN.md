@@ -67,6 +67,28 @@ portfolio page:
 - Its checker (`gate.mjs`, `copy-lint.mjs`) is not installed here, so its rules were
   applied by hand and verified with headless Chrome instead.
 
+## Reference adopted (app.emergent.sh landing): what came, what did not
+
+Taken (composition only, never palette):
+- Alternating bands: paper, then one near-black ink band, then paper. The stack section is the
+  dark band, so the page has a rhythm instead of one flat scroll.
+- Section header formula: eyebrow tag, sentence-style h2, one muted line under it explaining what
+  the section actually is. Applied to stack and projects only, where the line adds information.
+- Numbered rows (01-05) with the mono voice, borrowing the reference's number-left list rhythm
+  and matching the page's own index-label motif.
+- One wide media frame: the lead project screenshot bleeds 80px past the wrap at 1280px and up,
+  so the first project reads as the page's one big visual moment.
+
+Rejected, with reasons:
+- Its lime accent (#81FF89): the page has one accent already and it is teal. Two accents fight.
+- Three-tier pricing cards and the centered "sign in with" stack: those belong to a SaaS signup
+  page, not a portfolio. Copying them would be a template, not a design (R-30).
+- FAQ accordion: a portfolio FAQ means inventing questions nobody asked (R-38).
+- Its 16-20px card radius: the page's 12/8 system is tighter and matches the printed feel.
+
+Result on the dials: RHYTHM still 3 (sections vary: split hero, statement, photo about, dark list,
+long-form cases, timeline, two-column contact).
+
 ## Honesty rules for this page
 
 - Every number is checkable: repo count from the GitHub API, project count from the entries above.

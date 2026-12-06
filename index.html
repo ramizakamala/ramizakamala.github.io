@@ -36,6 +36,21 @@
   .sec-idx .mono{color:var(--muted);}
   .sec-idx .snum{font-family:var(--font-mono);font-size:.75rem;color:var(--faint);letter-spacing:.08em;}
   .section-title{font-family:var(--font-head);font-weight:700;font-size:clamp(1.9rem,4vw,2.8rem);letter-spacing:-.02em;line-height:1.05;margin-top:10px;}
+  .sec-sub{color:var(--muted);margin-top:14px;max-width:54ch;font-size:1rem;}
+  /* ---------- dark band: paper / ink / paper rhythm ---------- */
+  .band-ink{background:var(--ink);color:#f2f1ec;}
+  .band-ink .section-title{color:#f7f6f1;}
+  .band-ink .sec-sub{color:#a9aeb6;}
+  .band-ink .sec-idx .mono{color:#a9aeb6;}
+  .band-ink .sec-idx .snum{color:#8b909a;}
+  .band-ink .skill-row{border-bottom:1px solid rgba(255,255,255,.14);}
+  .band-ink a.skill-row:hover{background:rgba(255,255,255,.06);}
+  .band-ink .sk{color:#f7f6f1;}
+  .band-ink .sx{color:#a9aeb6;}
+  .band-ink .sx b{color:#ffffff;}
+  .band-ink a.skill-row:hover .sk{color:#5eead4;}
+  .band-ink .skill-row .arr{color:#5eead4;}
+  .band-ink .skill-num{color:#8b909a;}
   .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease;}
   .reveal.in{opacity:1;transform:none;}
   html:not(.js) .reveal{opacity:1;transform:none;}
@@ -145,6 +160,7 @@
   .skill-row{display:grid;grid-template-columns:250px 1fr 24px;gap:20px;padding:22px 8px;border-bottom:1px solid var(--line);align-items:baseline;transition:background .18s,padding-left .18s;}
   a.skill-row:hover{background:var(--bg);padding-left:18px;}
   .sk{font-family:var(--font-head);font-size:1.05rem;font-weight:600;letter-spacing:-.01em;color:var(--ink);}
+  .skill-num{font-family:var(--font-mono);font-size:.75rem;font-weight:500;color:var(--faint);letter-spacing:.08em;display:inline-block;min-width:2.1em;}
   a.skill-row:hover .sk{color:var(--accent);}
   .sx{color:var(--muted);font-size:.93rem;max-width:58ch;}
   .sx b{color:var(--ink);font-weight:600;}
@@ -168,6 +184,9 @@
   .p-shot{border:1px solid var(--line-strong);border-radius:var(--radius);overflow:hidden;background:var(--paper);margin-top:36px;box-shadow:0 1px 2px rgba(26,28,32,.04),0 24px 48px -32px rgba(26,28,32,.25);}
   .p-shot img{width:100%;height:auto;aspect-ratio:21/9;object-fit:cover;object-position:top center;transition:transform .6s cubic-bezier(.2,.7,.2,1);}
   .p-shot:hover img{transform:scale(1.02);}
+  @media (min-width:1280px){
+    .p-shot.bleed{margin-left:-80px;margin-right:-80px;}
+  }
   .p-row{display:grid;grid-template-columns:64px 1fr auto;gap:24px;align-items:baseline;padding:28px 0;border-bottom:1px solid var(--line);}
   .p-row:first-of-type{border-top:1px solid var(--line-strong);margin-top:10px;}
   .p-row .idx{font-family:var(--font-mono);font-size:.75rem;color:var(--faint);}
@@ -372,16 +391,17 @@
   </section>
 
   <!-- SKILLS -->
-  <section id="skills" style="background:var(--paper);">
+  <section id="skills" class="band-ink">
     <div class="wrap">
       <div class="sec-idx reveal"><span class="mono">(stack.)</span><span class="snum">[ N.02 ]</span></div>
       <h2 class="section-title reveal">Stack, with receipts</h2>
+      <p class="sec-sub reveal">Every row names the project it shipped in. Coursework is labelled coursework.</p>
       <div class="skill-rows" style="margin-top:36px;">
-        <a class="skill-row reveal" href="https://github.com/ramizakamala/company-profile-masjid" target="_blank" rel="noopener"><span class="sk">react · vite</span><span class="sx">client company profile · <b>al-manshur islamic center</b>, 2026</span><span class="arr">↗</span></a>
-        <a class="skill-row reveal" href="https://github.com/ramizakamala/kopdes-inventory" target="_blank" rel="noopener"><span class="sk">laravel · sqlite</span><span class="sx">village cooperative inventory · <b>SIMPERDES</b>, 2026</span><span class="arr">↗</span></a>
-        <a class="skill-row reveal" href="https://github.com/ramizakamala/kp_kominfo" target="_blank" rel="noopener"><span class="sk">php · mysql</span><span class="sx">internal production system · <b>Kominfo</b> internship, 2026</span><span class="arr">↗</span></a>
-        <a class="skill-row reveal" href="https://github.com/ramizakamala/QuestFirebase_006" target="_blank" rel="noopener"><span class="sk">kotlin · firebase · room</span><span class="sx">android apps · <b>Quest</b> and coursework, 2024-25</span><span class="arr">↗</span></a>
-        <div class="skill-row reveal"><span class="sk">python · c++ · git</span><span class="sx">data structures, OOP, scripting, version control · coursework</span><span class="arr"></span></div>
+        <a class="skill-row reveal" href="https://github.com/ramizakamala/company-profile-masjid" target="_blank" rel="noopener"><span class="sk"><span class="skill-num">01</span>react · vite</span><span class="sx">client company profile · <b>al-manshur islamic center</b>, 2026</span><span class="arr">↗</span></a>
+        <a class="skill-row reveal" href="https://github.com/ramizakamala/kopdes-inventory" target="_blank" rel="noopener"><span class="sk"><span class="skill-num">02</span>laravel · sqlite</span><span class="sx">village cooperative inventory · <b>SIMPERDES</b>, 2026</span><span class="arr">↗</span></a>
+        <a class="skill-row reveal" href="https://github.com/ramizakamala/kp_kominfo" target="_blank" rel="noopener"><span class="sk"><span class="skill-num">03</span>php · mysql</span><span class="sx">internal production system · <b>Kominfo</b> internship, 2026</span><span class="arr">↗</span></a>
+        <a class="skill-row reveal" href="https://github.com/ramizakamala/QuestFirebase_006" target="_blank" rel="noopener"><span class="sk"><span class="skill-num">04</span>kotlin · firebase · room</span><span class="sx">android apps · <b>Quest</b> and coursework, 2024-25</span><span class="arr">↗</span></a>
+        <div class="skill-row reveal"><span class="sk"><span class="skill-num">05</span>python · c++ · git</span><span class="sx">data structures, OOP, scripting, version control · coursework</span><span class="arr"></span></div>
       </div>
     </div>
   </section>
@@ -391,6 +411,7 @@
     <div class="wrap">
       <div class="sec-idx reveal"><span class="mono">(projects.)</span><span class="snum">[ N.03 ]</span></div>
       <h2 class="section-title reveal">Selected work</h2>
+      <p class="sec-sub reveal">Two client builds and one production system. Each card links to the repo, and the screenshots are the real builds.</p>
 
       <article class="project">
         <p class="p-meta reveal">[ N.001 ] · client project · 2026</p>
@@ -400,7 +421,7 @@
           <p class="p-tags">react · vite · responsive</p>
           <a class="p-link" href="https://github.com/ramizakamala/company-profile-masjid" target="_blank" rel="noopener">view on github <span class="arr">↗</span></a>
         </div>
-        <div class="p-shot reveal delay-2">
+        <div class="p-shot bleed reveal delay-2">
           <img src="shots/masjid.webp" alt="Al-Manshur Islamic Center website, home section" width="1280" height="800" loading="lazy" decoding="async">
         </div>
       </article>
